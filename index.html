@@ -313,7 +313,8 @@ const G = { v: [0, 0, 0, 0, 0], asm: 0 };
 
 if (renderer) {
 const desktop = () => innerWidth >= 900;
-renderer.setPixelRatio(Math.min(devicePixelRatio, desktop() ? 1.5 : 1.75));
+const DPR_MAX = Math.min(devicePixelRatio, desktop() ? 1.25 : 1.5);
+let dpr = DPR_MAX; renderer.setPixelRatio(dpr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -460,8 +461,9 @@ const gSpot = new THREE.SpotLight('#fff1e0', 150, 14, 0.9, 0.85, 2); gSpot.castS
 const farRim = new THREE.SpotLight('#dfe8ff', 0, 16, 0.45, 0.8, 2);
 const hemi = new THREE.HemisphereLight('#5a6c9c', '#15151b', 0.55); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#eaf1ff', 2.9); sun.castShadow = true;            // the floodlight bank that follows the car
+const closeLight = new THREE.PointLight('#f2f5ff', 0, 7, 1.6); scene.add(closeLight);   // a lamp just behind the lens for the night close-ups
 const fill = new THREE.DirectionalLight('#ffd6ad', 0.7); fill.position.set(-30, 25, 20); scene.add(fill);   // warm spill from the other side
-sun.shadow.mapSize.set(desktop() ? 2048 : 1024, desktop() ? 2048 : 1024);
+sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
 
 // ---- particles: tyre smoke at the launch, sparks under braking (deterministic from the race clock) ----
@@ -691,8 +693,8 @@ function film(T) {
       setCam({ pos: V(-0.55 + 0.2 * u, 0.24, 3.65), look: V(-1.55, 0.13, 2.75), fov: portrait ? 50 : 32, roll: 0.42, ox: 0, oy: 0 });
     } else if (T < S.c) {     // C: tyre close-up, a slow push into the rubber
       const u = (T - S.b) / (S.c - S.b);
-      const w = hero.localToWorld(tmpW.set(-0.85, 0.36, 1.8));     // front-left wheel (car's left)
-      setCam({ pos: V(w.x + 1.25 - 0.2 * u, 0.42, w.z - 0.9 + 0.15 * u), look: w.clone(), fov: portrait ? 46 : 30, roll: 0, ox: 0, oy: 0 });
+      const w = hero.localToWorld(tmpW.set(-0.85, 0.36, 1.8));     // front-left wheel, with the lit grandstand behind it
+      setCam({ pos: V(w.x + 2.3 - 0.35 * u, 0.62, w.z - 1.7 + 0.25 * u), look: V(w.x - 0.4, 0.5, w.z + 0.6), fov: portrait ? 52 : 34, roll: 0, ox: 0, oy: 0 });
     } else if (T < S.grid) {  // D: the red nose crosses the lens and reveals the name
       const u = (T - S.c) / (S.grid - S.c);
       const x = lerp(-0.2, -3.5, smooth(u, 0.0, 0.8));
@@ -718,6 +720,8 @@ function film(T) {
     }
     lights.forEach((l, i) => l.material.emissiveIntensity = (i >> 1) < lit ? 6 : 0);
     fireworksAt(T);
+    closeLight.intensity = T < S.grid ? 9 * (1 - smooth(T, S.grid - 0.25, S.grid)) : 0;
+    if (closeLight.intensity > 0) closeLight.position.copy(cam.pos).add(V(0, 0.5, 0));
     // tyre smoke at the launch, from both cars' rear tyres
     let si = 0;
     for (const [car, who] of [[hero, 'me'], [rival, 'rival']]) for (let k = 0; k < 12; k++) for (const side of [-1, 1]) {
@@ -741,7 +745,7 @@ function film(T) {
       rv = T > S.c + 0.42 ? 0 : clamp01((n.x + 1) / 2) * 100; if (n.z > 1) rv = 100;
     }
   } else {
-    smoke.forEach(s => s.visible = false); sparks.forEach(s => s.visible = false); $('speed').style.opacity = 0; fireworks.visible = false;
+    smoke.forEach(s => s.visible = false); sparks.forEach(s => s.visible = false); $('speed').style.opacity = 0; fireworks.visible = false; closeLight.intensity = 0;
     lights.forEach(l => l.material.emissiveIntensity = 0);
     if (rival) rival.position.set(-400, 0, 0);
     if (T < S.park) {          // pit lane: track alongside, then inside the box as the car turns in and stops on its marks
@@ -774,15 +778,19 @@ function buildPost() {
 let rsT = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; clearTimeout(rsT); rsT = setTimeout(() => { buildPost(); if (phase === 'garage') camTo(shot(CHAPTER_CAMS[chapter]), 0.01); if (phase === 'finale') camTo(shot(G.asm >= 1 ? FIN_CAMS.hero : FIN_CAMS.assemble), 0.01); ScrollTrigger.refresh(); }, 150); }
 addEventListener('resize', resize); resize(); buildPost();
-let lastT = performance.now();
+let lastT = performance.now(), ft = 16, qT = 0;
 function render() {
   const now = performance.now(), dt = now - lastT; lastT = now;
-  if (post && ++frames > 40 && frames < 200 && dt > 34) { slow++; if (slow > 25) buildPost(); }
+  // adaptive quality: watch the frame time and lower the resolution (then drop post) until it runs smoothly
+  if (++frames > 30) { ft = ft * 0.95 + Math.min(dt, 100) * 0.05;
+    if (ft > 24 && now > qT) { qT = now + 1500; if (dpr > 0.7) { dpr = Math.max(0.7, dpr - 0.15); renderer.setPixelRatio(dpr); resize(); } else if (post) { slow = 99; buildPost(); } }
+    else if (ft < 13 && now > qT && dpr < DPR_MAX) { qT = now + 4000; dpr = Math.min(DPR_MAX, dpr + 0.1); renderer.setPixelRatio(dpr); resize(); } }
   const W = innerWidth, H = innerHeight;
   camera.position.copy(cam.pos); camera.up.set(0, 1, 0); camera.lookAt(cam.look); if (cam.roll) camera.rotateZ(cam.roll);
   camera.fov = cam.fov; camera.aspect = W / H; camera.setViewOffset(W, H, cam.ox * W, cam.oy * H, W, H); camera.updateProjectionMatrix();
   skyDome.position.copy(camera.position);
-  if (post) {
+  const usePost = post && (mode === 'garage' || (phase === 'race' && story.T < S.grid));
+  if (usePost) {
     const closeUp = phase === 'race' && story.T >= S.a && story.T < S.c;   // depth of field on the wing and tyre close-ups only
     post.dof.focus = Math.max(0.3, cam.pos.distanceTo(cam.look));
     post.dof.aper = mode === 'garage' ? 12 : closeUp ? 10 : 2; post.dof.maxCoc = mode === 'garage' ? 12 : closeUp ? 14 : 4;
@@ -878,7 +886,7 @@ const STILLS = [0, 3.4, 9.2, 15.9, S.end];
   requestAnimationFrame(loop); if (!ready) return;
   let tgt = story.target;
   if (reduce) tgt = STILLS.reduce((a, b) => Math.abs(b - tgt) < Math.abs(a - tgt) ? b : a);
-  story.T = reduce ? tgt : lerp(story.T, tgt, 0.14); if (Math.abs(story.T - tgt) < 0.002) story.T = tgt;
+  story.T = reduce ? tgt : lerp(story.T, tgt, 0.2); if (Math.abs(story.T - tgt) < 0.002) story.T = tgt;
   const inRace = story.T < S.end - 0.001 && phase === 'race';
   if (phase === 'race') film(story.T);
   else { setMode('garage'); hero.position.set(GO.x, 0, GO.z); hero.rotation.set(0, 0, 0); spins.forEach(w => w.rotation.x = 0); poseParts(false); camTick();

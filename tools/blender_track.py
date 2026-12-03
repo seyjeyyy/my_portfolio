@@ -202,8 +202,9 @@ start_arch(34)
 for s in range(-40, 230, 36):
     for d in (-(H + 5.5), H + 6.5):
         if s < L and d > 0: continue                                # the pit building stands there
+        if d < 0 and L - 12 < s < L + R * math.pi / 2 + 30: continue  # keep the inside of Turn 1 clear for the apex camera
         x, z = at(s, d); flood_mast(f"Flood_{s}_{d:.0f}", x, z)
-fence("FenceR", -50, L + 70, -(H + 4.2)); fence("FenceT1", L - 4, L + 75, H + 5)
+fence("FenceR", -50, L - 12, -(H + 4.2)); fence("FenceT1", L - 4, L + 75, H + 5)
 for i in range(14): x, z = at(L + R * math.pi / 2 + 8 + i * 9, -(H + 12)); palm(f"Palm_t{i}", x, z, 6 + (i % 3))
 for i in range(10): palm(f"Palm_p{i}", GO[0] - 60 + i * 12, GO[1] - 22, 6.5 + (i % 2))
 skyline()
