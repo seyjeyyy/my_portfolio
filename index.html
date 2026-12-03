@@ -52,13 +52,13 @@ main{position:relative;z-index:8}
 #intro h1{font-style:italic;text-transform:uppercase;font-size:clamp(48px,8.5vw,120px);text-shadow:0 4px 28px rgb(0 0 0/.55)}
 #intro h1 span{display:block}
 .role{display:inline-block;margin:14px 0 0;padding:8px 14px 8px 12px;border-left:6px solid var(--red);background:rgb(8 10 16/.78);font-size:clamp(16px,1.8vw,20px);max-width:620px}
-.hint{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:600}
+.hint{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:600;cursor:pointer;width:max-content}
 .hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:wheel 1.4s infinite}
 @keyframes wheel{to{transform:translateY(10px);opacity:0}}
 #race{position:relative}
 /* garage chapters */
-.proj{min-height:140svh;display:flex;align-items:center;padding:12svh max(5vw,18px)}
+.proj{min-height:100svh;display:flex;align-items:center;padding:12svh max(5vw,18px)}
 .card{width:min(470px,100%);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 60px rgb(0 0 0/.45)}
 .card .n{display:block;font-size:14px;color:var(--dim);margin-bottom:8px;font-weight:600}
 .card h2{font-size:clamp(36px,4vw,54px)}
@@ -77,7 +77,7 @@ main{position:relative;z-index:8}
 .parts{margin-top:16px;font-size:14px;color:var(--dim);border-top:1px solid #ffffff1f;padding-top:12px}
 .parts b{color:#ff5a6e;font-weight:600}
 /* finale */
-#finale{height:230svh;position:relative}
+#finale{height:150svh;position:relative}
 #finale .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 max(5vw,18px)}
 .cta{width:min(500px,42vw)}
 .cta h2{font-style:italic;text-transform:uppercase;font-size:clamp(44px,5.4vw,80px);text-shadow:0 3px 22px #000;transform:translateY(var(--hy,0px))}
@@ -89,7 +89,7 @@ html:not(.js) .top,html:not(.js) .hint{display:none}
 html:not(.js) #race{display:none}
 html:not(.js) #finale{height:auto}html:not(.js) #finale .sticky{position:static;height:auto;padding:40px max(5vw,18px)}
 @media (max-width:899px){
-  .proj{align-items:flex-end;min-height:150svh;padding:50svh 14px 8svh}
+  .proj{align-items:flex-end;min-height:115svh;padding:50svh 14px 8svh}
   .card{width:100%}
   #finale .sticky{align-items:flex-end;padding-bottom:6svh}
   .cta{width:100%}
@@ -129,7 +129,7 @@ html:not(.js) #finale{height:auto}html:not(.js) #finale .sticky{position:static;
   <section id="intro" aria-labelledby="name">
     <h1 id="name"><span>Clarenz John</span><span>Ibaya</span></h1>
     <p class="role">Student developer building mobile, web and full-stack apps for Filipino communities.</p>
-    <p class="hint"><i aria-hidden="true"></i>Scroll to start the race</p>
+    <p class="hint" id="hint"><i aria-hidden="true"></i><span id="hintTxt">Lights out in a moment</span></p>
   </section>
 
   <section id="race" aria-label="The race: lights out, an inside pass at Turn 1, then the pit lane into the garage"></section>
@@ -299,15 +299,19 @@ if (window.Lenis && !reduce) {
 }
 let snapHold = 0;   // no auto-glide while a jump (Skip, Contact) is moving
 const goTo = (target, immediate = false) => { snapHold = performance.now() + 2400; if (lenis) lenis.scrollTo(target, { immediate, duration: immediate ? 0 : 1.8 }); else (typeof target === 'number' ? scrollTo(0, target) : target.scrollIntoView()); };
-$('skip').addEventListener('click', e => { e.preventDefault(); goTo($('projects'), false); });
-$('toContact').addEventListener('click', e => { e.preventDefault(); goTo(document.body.scrollHeight, false); });
+// the race film: plays once on load, scroll is held until it ends (or Skip)
+const RACE = { playing: false, done: false, tween: null, onDone: null,
+  lock(on) { root.style.overflow = on ? 'hidden' : ''; if (lenis) on ? lenis.stop() : lenis.start(); },
+  finish(glide = true) { if (this.done) return; if (this.tween) this.tween.kill(); this.playing = false; this.done = true; this.lock(false);
+    story.target = S.end; $('hintTxt').textContent = 'Replay the race'; $('skip').textContent = 'Skip to projects'; if (this.onDone) this.onDone(glide); } };
+$('skip').addEventListener('click', e => { e.preventDefault(); const wasPlaying = RACE.playing; RACE.finish(false); if (!wasPlaying) goTo($('projects'), false); });
+$('toContact').addEventListener('click', e => { e.preventDefault(); RACE.finish(false); goTo(document.body.scrollHeight, false); });
 
 /* ===================== 3D ===================== */
 let renderer = null;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: POSTER }); }
 catch (e) { statusEl.textContent = '3D is unavailable on this device; the projects and contact links work as usual.'; }
-const RACE_VH = 62;                       // viewport heights of scroll per second of story
-$('race').style.height = (S.end * RACE_VH) + 'svh';
+$('race').style.height = '0px';            // the race plays by itself like a film; scrolling starts at the garage
 const story = { target: 0, T: 0 };      // scroll position -> story clock, eased once more for a cinematic glide
 const G = { v: [0, 0, 0, 0, 0], asm: 0 };
 
@@ -665,6 +669,7 @@ function film(T) {
   if (!hero) return;
   const portrait = innerHeight > innerWidth, t = simT(T);
   const garageT = T >= S.strip[0];
+  $('intro').style.opacity = RACE.done ? 1 : (1 - smooth(T, 1.2, 1.8)).toFixed(3);
   setMode(garageT ? 'garage' : 'night');
   // HTML graphics
   const lb = smooth(T, 0.05, 0.4) * (1 - smooth(T, S.park - 0.4, S.park + 0.2));
@@ -827,28 +832,34 @@ function assemble(on) {
   }
 }
 function setupScroll() {
-  const raceEl = $('race');
-  const setT = s => { story.target = s.progress * S.end; };
-  ScrollTrigger.create({ trigger: raceEl, start: 'top top', end: 'bottom bottom', onUpdate: setT, onRefresh: setT });
   const secs = [...document.querySelectorAll('.proj')];
   secs.forEach((sec, i) => {
     ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) setChapter(i); } });
     ScrollTrigger.create({ trigger: sec.querySelector('.card'), start: 'center 58%', onEnter: () => reveal(i, true), onLeaveBack: () => reveal(i, false) });   // the part lands as the card settles
   });
   ScrollTrigger.create({ trigger: '#finale', start: 'top 80%', onEnter: () => { phase = 'finale'; assemble(true); }, onLeaveBack: () => { phase = 'garage'; assemble(false); } });
-  ScrollTrigger.create({ trigger: '#projects', start: 'top bottom', onEnter: () => { phase = 'garage'; setChapter(0); }, onLeaveBack: () => { phase = 'race'; camTween.to = null; } });
+  ScrollTrigger.create({ trigger: '#projects', start: 'top 85%', onEnter: () => { if (!RACE.done) RACE.finish(false); phase = 'garage'; setChapter(0); }, onLeaveBack: () => { phase = 'race'; camTween.to = null; } });
   ScrollTrigger.refresh();
   setupGlide();
   // direct links: #contact opens the finished car immediately; #projects the settled first chapter
-  if (location.hash === '#contact') { goTo(document.body.scrollHeight, true); finishNow(); }
-  else if (location.hash === '#projects') { goTo($('projects'), true); }
+  RACE.onDone = glide => { const c = document.querySelector('.proj .card'); if (glide) goTo(c.getBoundingClientRect().top + scrollY + c.offsetHeight / 2 - innerHeight / 2, false); else story.T = story.target; };
+  if (location.hash === '#contact') { RACE.finish(false); goTo(document.body.scrollHeight, true); finishNow(); }
+  else if (location.hash === '#projects') { RACE.finish(false); goTo($('projects'), true); }
+  else if (reduce || POSTER) { RACE.finish(false); story.T = story.target = reduce ? S.end : 0; }
+  else playRace();
   story.T = story.target;
 }
+function playRace() {                // ~17 s: lights, launch, the pass at Turn 1, fireworks, pit lane, garage
+  RACE.done = false; RACE.playing = true; RACE.lock(true); goTo(0, true); phase = 'race'; camTween.to = null;
+  $('hintTxt').textContent = 'Lights out in a moment'; $('skip').textContent = 'Skip the race';
+  story.target = story.T = 0; SND.prevT = 0; Object.keys(SND.armed).forEach(k => SND.armed[k] = true);
+  RACE.tween = gsap.to(story, { target: S.end, duration: S.end / 1.1, ease: 'none', delay: 0.6, onComplete: () => RACE.finish(true) });
+}
+$('hint').addEventListener('click', () => { if (RACE.done && !reduce) playRace(); });
 // ---- glide to the next shot: when scrolling stops between two compositions, carry on to the next one in that direction ----
-const RACE_STOPS = [0, 1.1, 1.65, 2.15, 3.3, 4.45, 5.4, 6.7, 8.9, 10.3, 11.45, 12.9, 15.0, S.end];
 function snapPoints() {
-  const top = el => el.getBoundingClientRect().top + scrollY, raceEl = $('race'), span = raceEl.offsetHeight - innerHeight, r0 = top(raceEl);
-  const pts = [0, ...RACE_STOPS.map(T => r0 + T / S.end * span)];
+  const top = el => el.getBoundingClientRect().top + scrollY;
+  const pts = [0];
   document.querySelectorAll('.proj .card').forEach(c => pts.push(top(c) + c.offsetHeight / 2 - innerHeight / 2));
   pts.push(top($('finale')), document.documentElement.scrollHeight - innerHeight);
   return pts.map(Math.round).filter((v, i, a) => v >= 0 && a.indexOf(v) === i).sort((a, b) => a - b);
@@ -864,7 +875,7 @@ function setupGlide() {
     if (gliding) return; clearTimeout(timer); timer = setTimeout(glide, lenis ? 160 : 220);
   }, { passive: true });
   function glide() {
-    if (gliding || performance.now() < snapHold) return;
+    if (gliding || RACE.playing || performance.now() < snapHold) return;
     const y = aim(), pts = snapPoints();
     if (pts.some(p => Math.abs(p - y) < 6)) return;                          // already resting on a shot
     const target = dir > 0 ? pts.find(p => p > y) : [...pts].reverse().find(p => p < y);
@@ -880,13 +891,13 @@ function finishNow() {
   G.v = [1, 1, 1, 1, 1]; G.asm = 1; fin.style.setProperty('--lo', 1); fin.style.setProperty('--ly', '0px'); fin.style.setProperty('--hy', '0px');
   farRim.intensity = 45; camTween.to = null; setCam(shot(FIN_CAMS.hero));
 }
-// reduced motion: still compositions for the race
+// reduced motion: still compositions for the race (the film does not autoplay)
 const STILLS = [0, 3.4, 9.2, 15.9, S.end];
 (function loop() {
   requestAnimationFrame(loop); if (!ready) return;
   let tgt = story.target;
   if (reduce) tgt = STILLS.reduce((a, b) => Math.abs(b - tgt) < Math.abs(a - tgt) ? b : a);
-  story.T = reduce ? tgt : lerp(story.T, tgt, 0.2); if (Math.abs(story.T - tgt) < 0.002) story.T = tgt;
+  story.T = reduce || RACE.playing ? tgt : lerp(story.T, tgt, 0.2); if (Math.abs(story.T - tgt) < 0.002) story.T = tgt;
   const inRace = story.T < S.end - 0.001 && phase === 'race';
   if (phase === 'race') film(story.T);
   else { setMode('garage'); hero.position.set(GO.x, 0, GO.z); hero.rotation.set(0, 0, 0); spins.forEach(w => w.rotation.x = 0); poseParts(false); camTick();
@@ -894,7 +905,7 @@ const STILLS = [0, 3.4, 9.2, 15.9, S.end];
   SND.update(story.T, inRace, phase === 'race' ? (story.T >= S.park - 0.5 ? 0.55 : 0) : 0.55);
   render();
 })();
-if (DEBUG) window.__dbg = { film: T => { story.target = story.T = T; }, story, G, goTo, finishNow, get phase() { return phase; } };
+if (DEBUG) window.__dbg = { film: T => { if (RACE.tween) RACE.tween.kill(); RACE.playing = false; story.target = story.T = T; }, RACE, story, G, goTo, finishNow, get phase() { return phase; } };
 
 // ---- load ----
 fetch(ASSETS.race).then(r => r.json()).then(j => { RD = j; raceOk = true; maybeReady(); }).catch(() => { statusEl.textContent = 'The race could not load; the projects work as usual.'; });
@@ -913,7 +924,7 @@ async function fetchGlb(url, label) {             // .glb, or a .json wrapper {f
   await font; loader.parse(buf, '', onModel, failModel);
   try { loader.parse(await fetchGlb(ASSETS.env), '', onEnv, () => {}); } catch (e) { /* the race still runs on the plain circuit */ }
 })();
-function failModel() { statusEl.textContent = 'The 3D car could not load. The projects and contact links work as usual.'; $('race').style.height = '0px'; }
+function failModel() { statusEl.textContent = 'The 3D car could not load. The projects and contact links work as usual.'; RACE.finish(false); }
 }
 if (!renderer) $('race').style.height = '0px';
 }
