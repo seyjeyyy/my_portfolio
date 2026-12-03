@@ -1,0 +1,23 @@
+Clarenz John Ibaya — portfolio
+
+Car model: original design, built procedurally in Blender (f1_exploded_build.py) and exported in its fitted pose as car.json
+  (a base64 GLB). Groups: CAR_ROOT, Chassis, FrontWing_Group, FrontWheel_L/R, Sidepod_L/R, EngineCover, RearWheel_L/R,
+  RearWing_Group; each wheel spins on <Wheel>_Spin at the axle centre. The rival is the same model in a silver livery.
+  Swap the model in ASSETS.model at the top of index.html.
+
+Night circuit (env.json, a base64 GLB; source scene track_env.blend): original set built by tools/blender_track.py, loosely
+  inspired by a modern desert night circuit (tensile canopies, lit pit building, floodlights, start arch, palms, skyline).
+  No real circuit, team or sponsor marks. Boards and banners carry the owner's own names: CJ, SEYJEY, IBAYA RACING,
+  TINIG TURO, PAWSCONNECT, FAIRPLAY, VOCALMIRROR (drawn in the page, see NAMES in index.html).
+  The page swaps textures by material name: Crowd, Banner, BoardLED, CityGlow/CityGlowCool, GlassLit/GlassCool.
+
+Sound layers (audio/flyby, revloop, launch, pursuit, pass, exit, idle, radio): cut by tools/scroll_audio.py from recordings
+  supplied by the site owner, who confirmed they are free to use:
+    renault_r25.mp3, v10_scream.mp3, f1_v10.mp3, f1_radio_sound (filename indicates Pixabay; Pixabay Content License).
+  Garage room tone, part-arrival and seating sounds (garage, arrive, seat): original, synthesised in tools/sound.py.
+  audio/race-synth.mp3 is a fully synthesised race track kept as a no-recordings alternative.
+
+Post-processing (post.js): Lemo-Opuscar core/three/post.js, MIT, (c) 2026 Lemomo (LemoLab), github.com/lemomo-ai/lemo-opuscar
+Sound helpers used by tools/sound.py: Lemo-Opuscar core/audio/sfx.py, MIT, same source.
+Libraries (from CDNs): three.js r160 (MIT), GSAP 3.12.5 + ScrollTrigger (GSAP standard licence), Lenis 1.1.13 (MIT).
+Fonts: Saira Condensed and Barlow, Google Fonts, SIL Open Font License 1.1.

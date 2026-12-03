@@ -1,8 +1,11 @@
 # Portfolio — Clarenz John T. Ibaya
 
-A single-file static scrollytelling site (no build step): a drive where each checkpoint is a project.
+A static, scroll-driven F1 night-race portfolio (no build step). Scroll to race, win Turn 1, pit into the garage,
+then each project reveals a part of the car; the finale assembles it as the contact links appear.
 
-- Open `index.html` in a browser to preview.
-- Animations use GSAP + ScrollTrigger from cdnjs; without them the page falls back to a readable static layout.
-- CVs live in `assets/` and are linked from the contact section.
+- `index.html` — the site (three.js r160, GSAP + ScrollTrigger, Lenis from CDNs). `?debug` exposes a timeline seek.
+- `car.glb` — the car, built by `tools/f1_exploded_build.py` (Blender). `env.glb` — the night circuit, built by `tools/blender_track.py`.
+- `race.json` — the race timeline. `audio/` — sound layers. `assets/` — CVs.
+- `classic/` — the previous version of the site.
+- Credits and licences: `CREDITS.txt`.
 - Deployed on Vercel (framework preset: Other); pushing to the default branch redeploys.

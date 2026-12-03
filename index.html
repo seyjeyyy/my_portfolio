@@ -3,866 +3,878 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clarenz John Ibaya</title>
-<meta name="description" content="Clarenz John T. Ibaya, student developer building mobile, web and full-stack apps for Filipino communities.">
-<meta name="theme-color" content="#c8cccf">
+<title>Clarenz John Ibaya — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, confident, playful-but-polished student builder
-   IDEA: a drive; scroll = drive. Each project is a checkpoint on the route
-   PICTURE: one original red 90s-style sports coupe that departs (hero), drives a pinned sideways street (projects), arrives (contact)
-   COLOUR and TYPE: studio grey, racing red, each stop takes its own app's colour; Anton type + Work Sans
-   LAYOUT: pinned hero → word-fill statement → pinned horizontal ride → stacking toolkit cards → terminal contact */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#131313);--ink:light-dark(#1a1a1a,#f2f2f2);--soft:light-dark(#555,#b8b8b8);
-  --studio:#c8cccf;--chrome:#f4f5f6;--hot:#ff5a68;--red:#d7263d;--teal:#0a524c;--navy:#1E3A5F;--char:#1c1c1c;--road:#2a2a2a;--roadH:15svh}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: race-day broadcast — letterboxed, loud, fast — then a quiet garage to read in.
+   IDEA: scrolling is the throttle: win Turn 1, roll down the pit lane into your garage, rebuild the car one project at a time.
+   PICTURE: one persistent Three.js stage; poster first; every word in HTML.
+   COLOUR and TYPE: navy, signal red, white, carbon black on daylight concrete, then charcoal; Saira Condensed + Barlow.
+   LAYOUT: native scroll with a glide; desktop text left / car right; phone viewer on top, text below. */
+:root{color-scheme:dark;--bg:#07080b;--ink:#eef1f5;--dim:#a6aebb;--navy:#0f1c3f;--red:#d3122f;--card:rgb(9 11 16/.86)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;text-wrap:balance;margin:0}
-p{margin:0 0 1em;max-width:60ch}
-html{overflow-anchor:none}
-html.lenis,html.lenis body{height:auto}
-html.lenis{touch-action:pan-x pinch-zoom}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:#fff;color:#1a1a1a;padding:10px 14px;border-radius:8px}
-
-/* chrome */
-.bar{position:fixed;inset:0 0 auto;height:4px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:50}
-.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,12px);pointer-events:none}
-.nav>*{pointer-events:auto}
-.brand{font-family:Anton,Impact,sans-serif;font-size:20px;text-decoration:none;background:var(--red);color:#fff;padding:6px 12px;border-radius:8px}
-.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 88%,transparent);background:rgb(20 20 20/.82);backdrop-filter:blur(10px);border-radius:99px;padding:4px}
-.chips a{flex:none;text-decoration:none;color:#eee;font-size:14px;font-weight:600;padding:0 14px;border-radius:99px;min-height:40px;display:flex;align-items:center}
-.chips a.on{background:#fff;color:#1a1a1a}
-
-/* shared car */
-.jeep{display:block;overflow:visible}
-.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bob{animation:bob .5s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-
-/* hero */
-.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 60% 35%,#e3e6e8 0%,#c8cccf 55%,#9fa5a9 100%);color:#1a1a1a;overflow:hidden;display:grid;grid-template-rows:1fr auto}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:96px max(5vw,16px) 0;max-width:1320px;margin:0 auto;width:100%}
-.sign{display:inline-block;background:var(--red);color:#fff;font-family:Anton,Impact,sans-serif;font-size:18px;padding:6px 14px;border-radius:6px;box-shadow:0 3px 0 #8d1526;margin-bottom:18px}
-.name{font-size:clamp(60px,10vw,148px);line-height:.92}
-.name span{display:block}
-.js .name .l1{animation:inL .9s cubic-bezier(.2,.8,.2,1) both}
-.js .name .l2{animation:inR .9s .12s cubic-bezier(.2,.8,.2,1) both}
-@keyframes inL{from{transform:translateX(-40%);opacity:0}}
-@keyframes inR{from{transform:translateX(40%);opacity:0}}
-.lede{font-size:clamp(17px,1.6vw,20px);margin:22px 0 26px;max-width:32ch}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;background:#1a1a1a;color:#fff}
-.btn.ghost{background:transparent;color:#1a1a1a;box-shadow:inset 0 0 0 2px #1a1a1a}
-.scene{position:relative;aspect-ratio:5/4;align-self:end}
-.scene>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .jeep{position:absolute;left:4%;bottom:-2%;width:92%;z-index:2}
-.street{height:var(--roadH);background:var(--road);position:relative}
-.street::after,.lane{content:"";position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;background:repeating-linear-gradient(90deg,#f4f5f6 0 56px,transparent 56px 120px)}
-.hint{position:absolute;right:max(5vw,16px);bottom:calc(var(--roadH) + 14px);font-weight:600;font-size:14px}
-
-/* statement */
-.manifesto{height:170svh;background:var(--char);color:#fff}
-.manifesto .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 max(6vw,16px)}
-.manifesto p{font-family:Anton,Impact,sans-serif;font-size:clamp(32px,4.6vw,64px);line-height:1.08;max-width:22ch;margin:0;text-wrap:balance}
-.manifesto em{font-style:normal;color:var(--hot)}
-.w{display:inline-block}
-
-/* ride: static (no-JS / mobile / reduced motion) = vertical panels */
-.ride{position:relative;background:var(--studio);overflow:hidden}
-.track{position:relative}
-.panel{position:relative;min-height:100svh;padding:110px max(6vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;background:var(--pbg);color:var(--pink)}
-.panel .txt{max-width:560px}
-.stopsign{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
-.stopsign b{font-family:Anton,Impact,sans-serif;font-weight:400;background:var(--red);color:#fff;padding:2px 10px;border-radius:5px;font-size:18px}
-.panel h2{font-size:clamp(44px,6vw,88px);margin-bottom:16px}
-.panel p{font-size:17px;opacity:.92}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px;padding:0;list-style:none}
-.tags li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:color-mix(in srgb,currentColor 14%,transparent)}
-.link{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:700;text-decoration:none;background:#fff;color:#1a1a1a}
-.post{display:none}
-.ride-jeep,.ride-road{display:none}
-
-/* route signboard (intro panel) */
-.board{background:#1a1a1a;color:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 0 #000,0 30px 50px -20px rgb(0 0 0/.5)}
-.board small{display:block;color:var(--hot);font-weight:700;margin-bottom:10px}
-.board ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.board li{display:flex;align-items:center;gap:12px;font-family:Anton,Impact,sans-serif;font-size:clamp(22px,2.4vw,32px)}
-.board li i{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 4px rgb(215 38 61/.3)}
-
-/* devices */
-.device{justify-self:center;width:100%;display:grid;justify-items:center}
-.browser{width:min(100%,560px);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -24px rgb(0 0 0/.55)}
-.browser .top{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#f1f1f1}
-.browser .top i{width:10px;height:10px;border-radius:50%;background:#d0d0d0}
-.browser .top span{margin-left:8px;font-size:12px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.browser svg{display:block;width:100%;aspect-ratio:16/10;height:auto}
-.phone{height:min(60svh,500px);aspect-ratio:9/18;border-radius:36px;background:#0d0d0d;padding:10px;box-shadow:0 30px 60px -24px rgb(0 0 0/.6)}
-.phone svg{display:block;width:100%;height:100%;border-radius:27px}
-.note{font-size:13px;opacity:.75;margin:12px 0 0;text-align:center}
-.minis{display:grid;gap:12px;width:min(100%,520px)}
-.mini{border-radius:14px;padding:18px 20px;background:var(--mb);color:var(--mi)}
-.mini b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;display:block}
-.mini span{font-size:15px;opacity:.9}
-
-/* ride: horizontal (desktop + motion) */
-.h .ride{height:100svh}
-.h .track{display:flex;height:100svh;width:max-content}
-.h .panel{flex:none;width:100vw;height:100svh;min-height:0;background:transparent;color:inherit;padding:96px 6vw calc(var(--roadH) + 150px) 8vw}
-.h .panel.intro{width:92vw}
-.h .ride-road{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--roadH);background:var(--road);z-index:1}
-.h .lane{display:block;top:auto;bottom:calc(var(--roadH)/2 - 3px);z-index:2}
-.h .post{display:block;position:absolute;left:3vw;bottom:calc(var(--roadH) - 4px);width:56px;z-index:2}
-.h .ride-jeep{display:block;position:absolute;left:12vw;bottom:calc(var(--roadH)*.35);width:clamp(200px,20vw,300px);z-index:5}
-.h .phone{height:min(52svh,440px)}
-.h .browser{width:min(100%,520px)}
-
-/* transform sequence overlay */
-.morph{position:fixed;inset:0;z-index:45;visibility:hidden;opacity:0;cursor:pointer}
-.morph .veil{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 60%,rgb(14 14 18/.35),rgb(14 14 18/.75));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.mech{position:absolute;left:calc(50% - min(23vw,260px));bottom:2svh;width:min(46vw,520px);height:auto;overflow:visible}
-.speed{position:absolute;inset:0;opacity:0;overflow:hidden;pointer-events:none}
-.speed i{position:absolute;left:100%;height:2px;width:22vw;background:linear-gradient(90deg,transparent,rgb(255 255 255/.8));animation:zip .45s linear infinite}
-@keyframes zip{to{transform:translateX(-140vw)}}
-.morph-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:13px;opacity:.75;margin:0}
-.morphing .jeep{visibility:hidden}
-@media(max-width:600px){.mech{width:min(84vw,420px);left:calc(50% - min(42vw,210px))}}
-
-/* easter egg */
-.egg{position:fixed;inset:0;z-index:46;pointer-events:none;visibility:hidden;overflow:hidden}
-.egg .jp{position:absolute;bottom:3svh;left:0;width:min(62vw,440px)}
-.egg .bubble{position:absolute;bottom:calc(3svh + min(62vw,440px)*.62);left:50%;translate:-50% 0;background:#fff;color:#1a1a1a;font-family:Anton,Impact,sans-serif;font-size:clamp(22px,4vw,34px);padding:8px 18px;border-radius:18px;box-shadow:0 8px 24px rgb(0 0 0/.25);opacity:0;white-space:nowrap}
-.egg .bubble::after{content:"";position:absolute;left:50%;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0;translate:-50% 0}
-.egg .cf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px}
-/* egg effects */
-.fx{position:fixed;inset:0;z-index:47;pointer-events:none;overflow:hidden}
-.fx .cf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px}
-.fx .drop{position:absolute;top:-40px;width:2px;height:28px;background:linear-gradient(transparent,rgb(170 200 230/.85));border-radius:2px}
-.toast{position:fixed;left:50%;top:72px;translate:-50% 0;z-index:48;background:#1a1a1a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgb(0 0 0/.3);max-width:min(92vw,460px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
-.toast small{display:block;font-weight:500;opacity:.7;font-size:12px;margin-top:2px}
-.turbo .jeep{filter:drop-shadow(-22px 0 10px rgb(255 120 40/.95)) drop-shadow(-40px 0 18px rgb(255 60 30/.6))}
-.turbo .wheel{animation-duration:.25s}
-.turbo-lines{position:fixed;inset:0;z-index:3;pointer-events:none;display:none;overflow:hidden}
-.turbo .turbo-lines{display:block}
-.turbo-lines i{position:absolute;left:100%;height:2px;width:30vw;background:linear-gradient(90deg,transparent,rgb(215 38 61/.6));animation:zip .5s linear infinite}
-.night .hero,.night .end{background:radial-gradient(120% 90% at 60% 30%,#1d2a4a 0%,#101a33 55%,#070b18 100%);color:#eef1ff}
-.night .hero .btn{background:#fff;color:#1a1a1a}.night .hero .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.night .hero .far{fill:#26345a}.night .hero .near{fill:#1b2647}
-.night .end .lines a{background:rgb(255 255 255/.1)}
-.stars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 32%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 26%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 34%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 36% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 52%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 48%,#fff 50%,transparent 51%)}
-.night .stars{opacity:1}
-.devmode *{outline:1px dashed rgb(215 38 61/.45)!important;outline-offset:-1px}
-#sun,.hero .far,.hero .near,.post,.arrive .term,.hero .name,.brand{cursor:pointer}
-.psst{opacity:.35;font-size:12px}
-.psst:hover{opacity:.8}
-
-/* toolkit stacking cards */
-.kit{padding:clamp(72px,10vw,140px) max(6vw,16px,calc((100% - 1100px)/2)) 40px;background:#141414;color:#fff}
-.kit>h2{font-size:clamp(40px,6vw,80px);margin-bottom:28px}
-.card{position:sticky;top:calc(90px + var(--i)*22px);min-height:46svh;margin-bottom:28px;border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;background:var(--cb);color:var(--ci);box-shadow:0 -14px 40px -24px rgb(0 0 0/.45)}
-.card b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,8vw,110px);line-height:.9}
-.card p{font-size:18px;margin:0}
-.card small{display:block;font-weight:700;margin-bottom:8px;opacity:.8}
-
-/* terminal */
-.end{--post:#1a1a1a;position:relative;background:radial-gradient(120% 90% at 50% 30%,#e3e6e8 0%,#c8cccf 55%,#9fa5a9 100%);color:#1a1a1a;overflow:hidden;display:grid;grid-template-rows:1fr auto;min-height:100svh}
-.end-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:110px max(6vw,16px) 24px;max-width:1320px;margin:0 auto;width:100%}
-.end h2{font-size:clamp(48px,8vw,110px)}
-.end p{font-size:18px}
-.lines{display:grid;gap:10px}
-.lines a{display:flex;flex-direction:column;padding:14px 18px;border-radius:14px;background:rgb(255 255 255/.6);text-decoration:none;min-height:44px}
-.lines small{font-size:13px;opacity:.85}
-.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.cv a{background:#1a1a1a;color:#fff}
-.lines strong{font-size:18px;overflow-wrap:anywhere}
-.arrive{position:relative;z-index:2;height:clamp(140px,22vw,240px)}
-.arrive .jeep{position:absolute;bottom:calc(var(--roadH)*-.55);left:50%;width:clamp(220px,28vw,380px);translate:-50% 0}
-.arrive .term{position:absolute;right:8vw;bottom:0;width:clamp(48px,5vw,80px)}
-footer{background:#111;color:#ccc;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(6vw,16px)}
-
-@media(max-width:860px){
-  .hero-in,.end-in{grid-template-columns:minmax(0,1fr)}
-  .scene{order:-1;width:min(100%,460px);justify-self:center;margin-top:-20px}
-  .hint{display:none}
-  .panel{grid-template-columns:minmax(0,1fr);align-content:center}
-  .card{grid-template-columns:minmax(0,1fr)}
+h1,h2,h3{font-family:"Saira Condensed",Barlow,sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:fixed;inset:0;z-index:0;background:#0d1117}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.ready #gl{opacity:1}
+/* cinema bars + broadcast graphics (race only) */
+.bars::before,.bars::after{content:"";position:fixed;left:0;right:0;height:var(--lb,0vh);background:#000;z-index:4;pointer-events:none}
+.bars::before{top:0}.bars::after{bottom:0}
+.hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:var(--hud,0)}
+.tower{position:absolute;left:max(4vw,14px);top:calc(var(--lb,0vh) + 16px);display:flex;gap:2px;font:italic 800 20px/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.tower b{background:#fff;color:#0a0c12;padding:7px 10px}.tower span{background:rgb(10 12 18/.85);padding:7px 12px}
+.tower i{font-style:normal;background:var(--red);padding:7px 10px}
+.lightsrow{position:absolute;left:50%;top:calc(var(--lb,0vh) + 14px);transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;background:rgb(10 12 18/.85)}
+.lightsrow b{width:16px;height:16px;border-radius:50%;background:#2b0a0e}.lightsrow b.on{background:#ff2338;box-shadow:0 0 10px #ff2338}
+.banner{position:absolute;left:50%;bottom:calc(var(--lb,0vh) + 5svh);transform:translateX(-50%) skewX(-8deg);padding:10px 22px;background:var(--red);font:italic 800 clamp(24px,4vw,44px)/1 "Saira Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;opacity:0}
+.banner.white{background:#fff;color:#0a0c12}
+.plate{position:fixed;left:max(6vw,18px);right:max(6vw,18px);bottom:calc(var(--lb,0vh) + 6svh);z-index:6;pointer-events:none;clip-path:inset(0 0 0 var(--rv,100%))}
+.plate p{margin:0;font:italic 800 clamp(44px,9vw,128px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase;text-shadow:0 4px 30px rgb(0 0 0/.55)}
+.plate small{display:inline-block;margin-top:12px;padding:6px 12px;border-left:6px solid var(--red);background:rgb(8 10 16/.8);font:500 clamp(15px,1.7vw,19px) Barlow,sans-serif}
+.speed{position:absolute;right:max(4vw,14px);bottom:calc(var(--lb,0vh) + 16px);font:italic 800 clamp(30px,4vw,46px)/1 "Saira Condensed",sans-serif;text-align:right;text-shadow:0 2px 12px #000;opacity:0}
+.speed small{display:block;font:600 13px Barlow,sans-serif;color:var(--dim)}
+/* top bar */
+.top{position:fixed;top:0;right:0;z-index:20;display:flex;gap:8px;padding:12px 12px 0;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:rgb(10 12 18/.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.pill[aria-pressed=true]{background:#fff;color:#0a0c12}
+#status{position:fixed;left:14px;bottom:12px;z-index:20;font-size:13px;color:var(--dim)}
+main{position:relative;z-index:8}
+/* intro */
+#intro{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,18px) max(8svh,48px)}
+#intro h1{font-style:italic;text-transform:uppercase;font-size:clamp(48px,8.5vw,120px);text-shadow:0 4px 28px rgb(0 0 0/.55)}
+#intro h1 span{display:block}
+.role{display:inline-block;margin:14px 0 0;padding:8px 14px 8px 12px;border-left:6px solid var(--red);background:rgb(8 10 16/.78);font-size:clamp(16px,1.8vw,20px);max-width:620px}
+.hint{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:600}
+.hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:wheel 1.4s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+#race{position:relative}
+/* garage chapters */
+.proj{min-height:140svh;display:flex;align-items:center;padding:12svh max(5vw,18px)}
+.card{width:min(470px,100%);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 60px rgb(0 0 0/.45)}
+.card .n{display:block;font-size:14px;color:var(--dim);margin-bottom:8px;font-weight:600}
+.card h2{font-size:clamp(36px,4vw,54px)}
+.card p{margin:.7em 0 0;color:#d7dce5}
+.card h3{font-size:24px;margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 10px;border-radius:99px;background:#ffffff14}
+.preview{margin-top:16px;border-radius:12px;overflow:hidden;background:#141821;border:1px solid #ffffff14}
+.preview .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1b2030;font-size:13px;color:var(--dim)}
+.preview .bar b{width:8px;height:8px;border-radius:50%;background:#ffffff30}
+.preview .body{padding:18px 16px;font:italic 800 26px "Saira Condensed",sans-serif;text-transform:uppercase;background:linear-gradient(120deg,#13203f,#0b0d12)}
+.preview .body span{display:block;font:500 14px Barlow,sans-serif;text-transform:none;color:var(--dim);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#ffffff1a;text-decoration:none;font-weight:600}
+.links a.main{background:var(--red)}
+.parts{margin-top:16px;font-size:14px;color:var(--dim);border-top:1px solid #ffffff1f;padding-top:12px}
+.parts b{color:#ff5a6e;font-weight:600}
+/* finale */
+#finale{height:230svh;position:relative}
+#finale .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 max(5vw,18px)}
+.cta{width:min(500px,42vw)}
+.cta h2{font-style:italic;text-transform:uppercase;font-size:clamp(44px,5.4vw,80px);text-shadow:0 3px 22px #000;transform:translateY(var(--hy,0px))}
+.cta .links,.cta .fine{opacity:var(--lo,1);transform:translateY(var(--ly,0px))}
+.fine{font-size:13px;color:var(--dim);margin-top:10px}
+#contact{position:absolute;bottom:0;height:1px;width:1px}
+html:not(.js) .stage{position:relative;height:56svh}
+html:not(.js) .top,html:not(.js) .hint{display:none}
+html:not(.js) #race{display:none}
+html:not(.js) #finale{height:auto}html:not(.js) #finale .sticky{position:static;height:auto;padding:40px max(5vw,18px)}
+@media (max-width:899px){
+  .proj{align-items:flex-end;min-height:150svh;padding:50svh 14px 8svh}
+  .card{width:100%}
+  #finale .sticky{align-items:flex-end;padding-bottom:6svh}
+  .cta{width:100%}
+  .cta h2{font-size:clamp(38px,10vw,56px)}
+  .tower{font-size:16px}.lightsrow b{width:12px;height:12px}
 }
-@media(max-width:860px){
-  .h .panel{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding:78px 6vw calc(var(--roadH) + 96px)}
-  .h .panel.intro{width:100vw;align-content:center}
-  .h .panel h2{font-size:clamp(36px,10vw,52px);margin-bottom:10px}
-  .h .panel p{font-size:15px;margin-bottom:10px}
-  .h .tags{margin-bottom:10px}
-  .h .note{display:none}
-  .h .phone{height:min(30svh,250px)}
-  .h .browser{width:min(100%,360px)}
-  .h .minis{gap:8px}.h .mini{padding:12px 14px}.h .mini b{font-size:20px}.h .mini span{font-size:13px}
-  .h .ride-jeep{width:min(46vw,210px);left:6vw}
-  .h .post{left:1.5vw;width:28px}
-  .arrive{height:210px}.arrive .term{width:48px;right:6vw}
-}
-@media(max-width:600px){.brand{display:none}.nav{padding:8px}.chips{width:100%}.phone{height:min(62svh,460px)}}
-@media(prefers-reduced-motion:reduce){
-  .wheel,.bob,.js .name .l1,.js .name .l2{animation:none!important}
-  .manifesto{height:auto}.manifesto .stick{position:static;height:auto;padding:110px max(6vw,16px)}
-}
+@media (prefers-reduced-motion: reduce){#gl{transition:none}.hint i::after{animation:none}}
+.poster .top,.poster main,.poster #status,.poster .hud,.poster .plate{visibility:hidden}
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<body>
-<a class="skip" href="#last-stop">Skip to contact</a>
-<div class="bar" aria-hidden="true"></div>
+<body class="bars">
+<div class="stage" aria-hidden="true">
+  <picture><source media="(orientation: portrait)" srcset="poster-portrait.jpg"><img src="poster-desktop.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+  <canvas id="gl"></canvas>
+</div>
+<p class="vh" id="sceneDesc" aria-live="polite"></p>
+<div class="hud" id="hud" aria-hidden="true">
+  <div class="tower"><b id="pos">P2</b><span>Ibaya</span><i>Lap 1</i></div>
+  <div class="lightsrow" id="lrow"><b></b><b></b><b></b><b></b><b></b></div>
+  <div class="speed" id="speed">0<small>km/h</small></div>
+  <div class="banner" id="b-out">Lights out</div>
+  <div class="banner white" id="b-p1">Into the lead · P1</div>
+  <div class="banner" id="b-box">Box, box — bring it home</div>
+</div>
+<div class="plate" id="plate" aria-hidden="true"><p>Clarenz John Ibaya</p><small>Student developer building mobile, web and full-stack apps for Filipino communities.</small></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="chromeJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#b6c0c4"/></linearGradient>
-    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#b6c0c4"/></linearGradient>
-    <symbol id="car" viewBox="0 0 500 300">
-      <defs>
-        <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b57"/><stop offset=".45" stop-color="#d7182c"/><stop offset="1" stop-color="#8e0c1b"/></linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a52"/><stop offset="1" stop-color="#141c21"/></linearGradient>
-      </defs>
-      <ellipse cx="255" cy="290" rx="228" ry="11" fill="#000" opacity=".28"/>
-      <g class="bob">
-        <path d="M44 176h74v6H44z" fill="#8e0c1b"/><path d="M58 182v10M104 182v10" stroke="#5c0712" stroke-width="6"/>
-        <path d="M30 236V206q2-14 22-18l98-6q28-2 46-16l36-20q14-7 34-7h52q20 1 34 11l46 28q14 8 38 10l38 8q20 4 20 18v24q-2 12-18 12H46q-16 0-16-14z" fill="url(#paint)"/>
-        <path d="M206 170l32-20q12-6 28-6h50q18 2 30 11l38 25H214z" fill="url(#glass)"/>
-        <path d="M300 145v35" stroke="#8e0c1b" stroke-width="6"/>
-        <path d="M224 166l18-11" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>
-        <path d="M52 198q200-14 418 4" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>
-        <path d="M40 242h436" stroke="#5c0712" stroke-width="9" opacity=".5"/>
-        <path d="M250 184v54" stroke="#8e0c1b" stroke-width="2"/>
-        <rect x="266" y="194" width="20" height="5" rx="2.5" fill="#5c0712"/>
-        <path d="M360 168q6-9 16-6l2 9h-18z" fill="#8e0c1b"/>
-        <path d="M460 206h26v8q-12 3-26-2z" fill="#fff4cf"/>
-        <path d="M30 200h16v12H30z" fill="#ffb3b8"/>
-        <circle cx="128" cy="250" r="44" fill="#3a0610"/><circle cx="398" cy="250" r="44" fill="#3a0610"/>
-      </g>
-      <circle cx="128" cy="254" r="38" fill="#141414"/><g class="wheel"><circle cx="128" cy="254" r="25" fill="#d5dadd"/><circle cx="128" cy="254" r="8" fill="#7d858a"/><path d="M128 231v14M150 247l-13 4M142 273l-8-11M114 273l8-11M106 247l13 4" stroke="#7d858a" stroke-width="6" stroke-linecap="round"/></g>
-      <circle cx="398" cy="254" r="38" fill="#141414"/><g class="wheel"><circle cx="398" cy="254" r="25" fill="#d5dadd"/><circle cx="398" cy="254" r="8" fill="#7d858a"/><path d="M398 231v14M420 247l-13 4M412 273l-8-11M384 273l8-11M376 247l13 4" stroke="#7d858a" stroke-width="6" stroke-linecap="round"/></g>
-    </symbol>
-    <symbol id="jeepney" viewBox="0 0 500 300">
-      <g transform="translate(-130,-60)">
-        <ellipse cx="385" cy="352" rx="235" ry="12" fill="#000" opacity=".22"/>
-        <g class="bob">
-          <rect x="150" y="96" width="370" height="20" rx="8" fill="#1a1a1a"/>
-          <rect x="180" y="66" width="250" height="38" rx="6" fill="#d7263d"/>
-          <text x="305" y="93" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#fff">SALAMAT PO!</text>
-          <path d="M150 116h370v190H150z" fill="url(#chromeJ)"/>
-          <rect x="150" y="116" width="370" height="10" fill="#d7263d"/>
-          <g fill="#1d3a3f"><rect x="172" y="140" width="62" height="64" rx="8"/><rect x="246" y="140" width="62" height="64" rx="8"/><rect x="320" y="140" width="62" height="64" rx="8"/><rect x="394" y="140" width="62" height="64" rx="8"/></g>
-          <g fill="#fff" opacity=".28"><path d="M176 144h20l-20 26z"/><path d="M250 144h20l-20 26z"/><path d="M324 144h20l-20 26z"/><path d="M398 144h20l-20 26z"/></g>
-          <rect x="150" y="220" width="370" height="12" fill="#0a6e66"/>
-          <rect x="150" y="236" width="370" height="6" fill="#ffc93c"/>
-          <path d="M170 262c40-14 80 14 120 0s80 14 120 0 70 14 100 0" stroke="#d7263d" stroke-width="6" fill="none"/>
-          <path d="M520 150h46c18 0 30 12 34 30l16 76v50h-96z" fill="url(#chromeJ)"/>
-          <path d="M528 160h34c10 0 18 8 20 18l8 40h-62z" fill="#1d3a3f"/>
-          <rect x="600" y="262" width="22" height="30" rx="4" fill="#ffe08a"/>
-          <rect x="140" y="296" width="490" height="16" rx="6" fill="#9aa4a8"/>
-        </g>
-        <circle cx="230" cy="318" r="36" fill="#1a1a1a"/><g class="wheel"><circle cx="230" cy="318" r="18" fill="#c9cfd2"/><rect x="226" y="302" width="8" height="32" fill="#7d858a"/></g>
-        <circle cx="520" cy="318" r="36" fill="#1a1a1a"/><g class="wheel"><circle cx="520" cy="318" r="18" fill="#c9cfd2"/><rect x="516" y="302" width="8" height="32" fill="#7d858a"/></g>
-      </g>
-    </symbol>
-    <symbol id="stoppost" viewBox="0 0 56 200">
-      <rect x="6" y="6" width="5" height="194" fill="#bfbfbf"/>
-      <rect x="11" y="8" width="42" height="30" fill="#fff"/>
-      <g style="fill:var(--post,#1a1a1a)"><rect x="11" y="8" width="14" height="10"/><rect x="39" y="8" width="14" height="10"/><rect x="25" y="18" width="14" height="10"/><rect x="11" y="28" width="14" height="10"/><rect x="39" y="28" width="14" height="10"/></g>
-    </symbol>
-  </defs>
-</svg>
+<div class="top">
+  <button class="pill" id="sound" type="button" aria-pressed="false">Sound off</button>
+  <a class="pill" id="skip" href="#projects">Skip the race</a>
+  <a class="pill" id="toContact" href="#contact">Contact</a>
+</div>
+<div id="status" aria-live="polite"></div>
 
-<header class="nav">
-  <a class="brand" href="#top">CJ Ibaya</a>
-  <nav class="chips" aria-label="Stops on the route">
-    <a href="#route">Route</a>
-    <a href="#tinig-turo">Tinig Turo</a>
-    <a href="#pawsconnect">PawsConnect</a>
-    <a href="#fairplay">FairPlay</a>
-    <a href="#more-builds">More</a>
-    <a href="#toolkit">Toolkit</a>
-    <a href="#last-stop">Contact</a>
-  </nav>
-</header>
-
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="hero-in">
-      <div class="copy">
-        <span class="sign">Route: Idea → App</span>
-        <h1 class="name" id="hero-title"><span class="l1">Clarenz John</span><span class="l2">Ibaya</span></h1>
-        <p class="lede">Student developer building mobile, web and full-stack apps for Filipino communities.</p>
-        <div class="cta"><a class="btn" href="#route">Ride the route</a><a class="btn ghost" href="#last-stop">Get in touch</a></div>
-      </div>
-      <div class="scene" role="img" aria-label="Illustration of a red sports coupe in front of a grey city skyline">
-        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="pointer-events:none">
-          <circle id="sun" cx="380" cy="110" r="72" fill="#eef0f1" opacity=".7" style="pointer-events:auto"/>
-          <g class="far" fill="#b5babe" style="pointer-events:auto"><rect x="10" y="150" width="60" height="250" rx="4"/><rect x="80" y="110" width="50" height="290" rx="4"/><rect x="140" y="180" width="70" height="220" rx="4"/><rect x="300" y="140" width="56" height="260" rx="4"/><rect x="420" y="170" width="70" height="230" rx="4"/><rect x="540" y="130" width="60" height="270" rx="4"/></g>
-          <g class="near" fill="#a1a7ab" style="pointer-events:auto"><rect x="-20" y="250" width="90" height="150" rx="6"/><rect x="200" y="230" width="80" height="170" rx="6"/><rect x="380" y="260" width="110" height="140" rx="6"/><rect x="560" y="240" width="90" height="160" rx="6"/></g>
-        </svg>
-        <svg class="jeep" viewBox="0 0 500 300" aria-hidden="true"><use href="#car"/></svg>
-      </div>
-    </div>
-    <p class="hint" aria-hidden="true">Scroll to ride →</p>
-    <div class="street" aria-hidden="true"></div>
+<main>
+  <section id="intro" aria-labelledby="name">
+    <h1 id="name"><span>Clarenz John</span><span>Ibaya</span></h1>
+    <p class="role">Student developer building mobile, web and full-stack apps for Filipino communities.</p>
+    <p class="hint"><i aria-hidden="true"></i>Scroll to start the race</p>
   </section>
 
-  <section class="manifesto" aria-label="What I build">
-    <div class="stick"><p>I build for the people around me: <em>kids</em> learning to read Filipino, <em>pets</em> waiting for homes, and <em>organizers</em> who want every event to run fair.</p></div>
-  </section>
+  <section id="race" aria-label="The race: lights out, an inside pass at Turn 1, then the pit lane into the garage"></section>
 
-  <section class="ride" aria-label="Projects">
-    <div class="ride-road" aria-hidden="true"></div>
-    <div class="track">
-      <div class="lane" aria-hidden="true" style="display:none"></div>
+  <div id="projects">
+    <section class="proj" aria-labelledby="t1"><article class="card">
+      <span class="n">Project 1 of 5</span><h2 id="t1">Tinig Turo</h2>
+      <p>A reading fluency app that helps young learners practice reading Filipino and grow their vocabulary.</p>
+      <ul class="tags"><li>Flutter</li><li>Next.js</li><li>Local storage</li><li>Mobile + web</li></ul>
+      <div class="preview"><div class="bar"><b></b><b></b><b></b>tinigturo-green.vercel.app</div><div class="body">Tinig Turo<span>Reading fluency and vocabulary practice</span></div></div>
+      <div class="links"><a class="main" href="https://tinigturo-green.vercel.app" target="_blank" rel="noopener">Open live site</a></div>
+      <p class="parts">Scroll on to finish it: <b>nose and front wing</b> arrive</p>
+    </article></section>
+    <section class="proj" aria-labelledby="t2"><article class="card">
+      <span class="n">Project 2 of 5</span><h2 id="t2">PawsConnect</h2>
+      <p>A pet platform for Bulacan that puts five things in one place: adopt, shop, rescue, donate and deliver.</p>
+      <ul class="tags"><li>Web app</li><li>Vercel</li><li>Bulacan, PH</li></ul>
+      <div class="preview"><div class="bar"><b></b><b></b><b></b>pawsconnect-one.vercel.app</div><div class="body">PawsConnect<span>Adopt · Shop · Rescue · Donate · Deliver</span></div></div>
+      <div class="links"><a class="main" href="https://pawsconnect-one.vercel.app" target="_blank" rel="noopener">Open live site</a></div>
+      <p class="parts">Scroll on to finish it: <b>front wheels and suspension</b> arrive</p>
+    </article></section>
+    <section class="proj" aria-labelledby="t3"><article class="card">
+      <span class="n">Project 3 of 5</span><h2 id="t3">FairPlay</h2>
+      <p>A web tool that helps organizers plan and run events, with everything kept in one place.</p>
+      <ul class="tags"><li>Web app</li><li>Vercel</li><li>Event tools</li></ul>
+      <div class="preview"><div class="bar"><b></b><b></b><b></b>fairplay-kappa.vercel.app</div><div class="body">FairPlay<span>Event management platform</span></div></div>
+      <div class="links"><a class="main" href="https://fairplay-kappa.vercel.app" target="_blank" rel="noopener">Open live site</a></div>
+      <p class="parts">Scroll on to finish it: <b>sidepods and engine cover</b> arrive</p>
+    </article></section>
+    <section class="proj" aria-labelledby="t4"><article class="card">
+      <span class="n">Project 4 of 5</span><h2 id="t4">VocalMirror</h2>
+      <p>Baby cry analysis with a React frontend, Python backend, and a Supabase database of 22 tables with row-level security.</p>
+      <ul class="tags"><li>React</li><li>Python</li><li>Supabase</li></ul>
+      <div class="links"><a class="main" href="https://github.com/seyjeyyy" target="_blank" rel="noopener">See my GitHub</a></div>
+      <p class="parts">Scroll on to finish it: <b>rear wheels and suspension</b> arrive</p>
+    </article></section>
+    <section class="proj" aria-labelledby="t5"><article class="card">
+      <span class="n">Project 5 of 5</span><h2 id="t5">More builds and proposals</h2>
+      <h3>FiestaGuide</h3><p>A Next.js concept that puts fiesta schedules, vendor locations and street closures in one place (SDG 11).</p>
+      <h3>MataLinaw</h3><p>Gamified vision screening for children that routes parents to verified pediatric optometrists (SDG 3).</p>
+      <div class="links"><a class="main" href="https://github.com/seyjeyyy" target="_blank" rel="noopener">More on GitHub</a></div>
+      <p class="parts">Scroll on to finish the build: <b>rear wing</b>, then the car comes together</p>
+    </article></section>
+  </div>
 
-      <article class="panel intro" id="route" data-bg="#c8cccf" data-ink="#1a1a1a" style="--pbg:#c8cccf;--pink:#1a1a1a">
-        <div class="txt">
-          <p class="stopsign"><b>ROUTE</b> All aboard</p>
-          <h2>Three live apps, one direction</h2>
-          <p>Every stop on this ride is something I built and shipped. Open any of them and try it yourself.</p>
-        </div>
-        <div class="board" aria-label="Route stops">
-          <small>Biyahe ngayon</small>
-          <ol><li><i></i>Tinig Turo</li><li><i></i>PawsConnect</li><li><i></i>FairPlay</li><li><i></i>More builds</li></ol>
-        </div>
-      </article>
-
-      <article class="panel" id="tinig-turo" data-bg="#0a524c" data-ink="#ffffff" style="--pbg:#0a524c;--pink:#fff">
-        <svg class="post" viewBox="0 0 56 200" aria-hidden="true"><use href="#stoppost"/></svg>
-        <div class="txt">
-          <p class="stopsign rv"><b>STOP 1</b> Education</p>
-          <h2 class="rv">Tinig Turo</h2>
-          <p class="rv">A reading fluency app that helps young learners practice reading Filipino and grow their vocabulary. It ships as a Flutter mobile app with a Next.js web portal, and all data stays on the device.</p>
-          <ul class="tags rv"><li>Flutter</li><li>Next.js</li><li>Local storage</li><li>Mobile + web</li></ul>
-          <a class="link rv" href="https://tinigturo-green.vercel.app">Open Tinig Turo →</a>
-        </div>
-        <div class="device">
-          <div class="phone">
-            <svg viewBox="0 0 240 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a reading practice screen with the word bahay split into syllables and a microphone button">
-              <rect width="240" height="480" fill="#0d6b62"/>
-              <text x="20" y="48" font-family="Work Sans,sans-serif" font-size="14" fill="#cfe9e5">Antas 2 · Pagbasa</text>
-              <path fill="#ffc93c" d="M196 34l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
-              <rect x="20" y="70" width="200" height="8" rx="4" fill="#ffffff22"/><rect x="20" y="70" width="128" height="8" rx="4" fill="#ffc93c"/>
-              <text x="120" y="170" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="54" fill="#fff">BAHAY</text>
-              <g font-family="Work Sans,sans-serif" font-size="22" font-weight="700" text-anchor="middle">
-                <rect x="44" y="200" width="70" height="52" rx="12" fill="#fff"/><text x="79" y="234" fill="#0a524c">ba</text>
-                <rect x="126" y="200" width="70" height="52" rx="12" fill="#ffc93c"/><text x="161" y="234" fill="#1a1a1a">hay</text>
-              </g>
-              <circle cx="120" cy="340" r="44" fill="#d7263d"/><rect x="110" y="316" width="20" height="34" rx="10" fill="#fff"/><path d="M102 344a18 18 0 0 0 36 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="118" y="362" width="4" height="10" fill="#fff"/>
-              <text x="120" y="420" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="14" fill="#cfe9e5">Pindutin at basahin nang malakas</text>
-            </svg>
-          </div>
-          <p class="note">Illustration. Open the live app for the real screens.</p>
-        </div>
-      </article>
-
-      <article class="panel" id="pawsconnect" data-bg="#1E3A5F" data-ink="#ffffff" style="--pbg:#1E3A5F;--pink:#fff">
-        <svg class="post" viewBox="0 0 56 200" aria-hidden="true"><use href="#stoppost"/></svg>
-        <div class="txt">
-          <p class="stopsign rv"><b>STOP 2</b> Community</p>
-          <h2 class="rv">PawsConnect</h2>
-          <p class="rv">A pet platform for Bulacan that puts five things in one place: adopt, shop, rescue, donate and deliver. It's built for pet owners, rescuers and donors.</p>
-          <ul class="tags rv"><li>Web app</li><li>Vercel</li><li>Bulacan, PH</li></ul>
-          <a class="link rv" href="https://pawsconnect-one.vercel.app">Open PawsConnect →</a>
-        </div>
-        <div class="device">
-          <div class="browser"><div class="top"><i></i><i></i><i></i><span>pawsconnect-one.vercel.app</span></div>
-            <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of a pet platform with five tabs and pet adoption cards">
-              <rect width="480" height="300" fill="#f4f6f9"/>
-              <rect width="480" height="96" fill="#1E3A5F"/>
-              <text x="24" y="40" font-family="Anton,Impact,sans-serif" font-size="24" fill="#fff">PawsConnect</text>
-              <g font-family="Work Sans,sans-serif" font-size="12" font-weight="600">
-                <rect x="24" y="58" width="62" height="26" rx="13" fill="#ffc93c"/><text x="55" y="75" text-anchor="middle" fill="#1a1a1a">Adopt</text>
-                <text x="118" y="75" text-anchor="middle" fill="#cdd8e6">Shop</text><text x="176" y="75" text-anchor="middle" fill="#cdd8e6">Rescue</text><text x="240" y="75" text-anchor="middle" fill="#cdd8e6">Donate</text><text x="306" y="75" text-anchor="middle" fill="#cdd8e6">Deliver</text>
-              </g>
-              <rect x="24" y="112" width="134" height="168" rx="14" fill="#fff" stroke="#e1e6ee"/><rect x="34" y="122" width="114" height="88" rx="10" fill="#f6d8a8"/>
-              <ellipse cx="91" cy="180" rx="30" ry="24" fill="#c98a4b"/><circle cx="91" cy="154" r="20" fill="#c98a4b"/><path d="M72 142l-8-14 16 6zM110 142l8-14-16 6z" fill="#9b6634"/><circle cx="84" cy="152" r="3" fill="#1a1a1a"/><circle cx="98" cy="152" r="3" fill="#1a1a1a"/>
-              <rect x="34" y="222" width="70" height="10" rx="5" fill="#1E3A5F"/><rect x="34" y="240" width="100" height="8" rx="4" fill="#d7dde5"/><rect x="34" y="256" width="56" height="14" rx="7" fill="#d7263d"/>
-              <rect x="172" y="112" width="134" height="168" rx="14" fill="#fff" stroke="#e1e6ee"/><rect x="182" y="122" width="114" height="88" rx="10" fill="#cfe6e3"/>
-              <ellipse cx="239" cy="184" rx="28" ry="20" fill="#6b6b6b"/><circle cx="239" cy="156" r="18" fill="#6b6b6b"/><path d="M224 144l2-16 10 10zM254 144l-2-16-10 10z" fill="#6b6b6b"/><circle cx="233" cy="155" r="3" fill="#ffc93c"/><circle cx="245" cy="155" r="3" fill="#ffc93c"/>
-              <rect x="182" y="222" width="70" height="10" rx="5" fill="#1E3A5F"/><rect x="182" y="240" width="100" height="8" rx="4" fill="#d7dde5"/><rect x="182" y="256" width="56" height="14" rx="7" fill="#d7263d"/>
-              <rect x="320" y="112" width="136" height="168" rx="14" fill="#e6ebf2"/><text x="388" y="200" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="13" fill="#5a6b80">+ more pets</text>
-            </svg>
-          </div>
-          <p class="note">Illustration. Open the live site for the real screens.</p>
-        </div>
-      </article>
-
-      <article class="panel" id="fairplay" data-bg="#4c1d95" data-ink="#ffffff" style="--pbg:#4c1d95;--pink:#fff">
-        <svg class="post" viewBox="0 0 56 200" aria-hidden="true"><use href="#stoppost"/></svg>
-        <div class="txt">
-          <p class="stopsign rv"><b style="background:#1a1a1a">STOP 3</b> Events</p>
-          <h2 class="rv">FairPlay</h2>
-          <p class="rv">A web tool that helps organizers plan and run events, with everything kept in one place.</p>
-          <ul class="tags rv"><li>Web app</li><li>Vercel</li><li>Event tools</li></ul>
-          <a class="link rv" href="https://fairplay-kappa.vercel.app">Open FairPlay →</a>
-        </div>
-        <div class="device">
-          <div class="browser"><div class="top"><i></i><i></i><i></i><span>fairplay-kappa.vercel.app</span></div>
-            <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of an event dashboard with a bracket and an upcoming match">
-              <rect width="480" height="300" fill="#f4f6f5"/>
-              <rect width="110" height="300" fill="#1a1a1a"/>
-              <text x="18" y="38" font-family="Anton,Impact,sans-serif" font-size="22" fill="#fff">FairPlay</text>
-              <rect x="12" y="58" width="86" height="22" rx="6" fill="#ffffff22"/>
-              <g fill="#ffffff55"><rect x="18" y="64" width="74" height="10" rx="5"/><rect x="18" y="92" width="60" height="10" rx="5"/><rect x="18" y="116" width="68" height="10" rx="5"/></g>
-              <text x="130" y="40" font-family="Work Sans,sans-serif" font-size="15" font-weight="700" fill="#1a1a1a">Bracket</text>
-              <g fill="#fff" stroke="#d9dedc"><rect x="130" y="56" width="90" height="28" rx="6"/><rect x="130" y="92" width="90" height="28" rx="6"/><rect x="130" y="150" width="90" height="28" rx="6"/><rect x="130" y="186" width="90" height="28" rx="6"/><rect x="250" y="74" width="90" height="28" rx="6"/><rect x="250" y="168" width="90" height="28" rx="6"/></g>
-              <rect x="370" y="120" width="90" height="28" rx="6" fill="#ffc93c"/>
-              <path d="M220 70h15v18h15M220 106h15v-18M220 164h15v18h15M220 200h15v-18M340 88h15v46h15M340 182h15v-48" stroke="#9aa6a2" stroke-width="2" fill="none"/>
-              <text x="415" y="138" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">Champion</text>
-              <g font-family="Work Sans,sans-serif" font-size="11" fill="#1a1a1a"><text x="140" y="74">Team A</text><text x="140" y="110">Team B</text><text x="140" y="168">Team C</text><text x="140" y="204">Team D</text></g>
-              <rect x="130" y="236" width="330" height="44" rx="8" fill="#fff" stroke="#d9dedc"/>
-              <circle cx="150" cy="258" r="6" fill="#d7263d"/><text x="166" y="262" font-family="Work Sans,sans-serif" font-size="12" fill="#1a1a1a">Next match · Court 2 · 3:00 PM</text>
-            </svg>
-          </div>
-          <p class="note">Illustration. Open the live site for the real screens.</p>
-        </div>
-      </article>
-
-      <article class="panel" id="more-builds" data-bg="#1c1c1c" data-ink="#ffffff" style="--pbg:#1c1c1c;--pink:#fff">
-        <svg class="post" viewBox="0 0 56 200" aria-hidden="true"><use href="#stoppost"/></svg>
-        <div class="txt">
-          <p class="stopsign rv"><b>STOP 4</b> Along the way</p>
-          <h2 class="rv">More builds and proposals</h2>
-          <p class="rv">Side projects and competition proposals, each aimed at a real local need.</p>
-          <a class="link rv" href="https://github.com/seyjeyyy">See the code on GitHub →</a>
-        </div>
-        <div class="device minis">
-          <div class="mini rv" style="--mb:#d7263d;--mi:#fff"><b>VocalMirror</b><span>Baby cry analysis. React frontend, Python backend, and a Supabase database of 22 tables with row-level security.</span></div>
-          <div class="mini rv" style="--mb:#e4e7e9;--mi:#1a1a1a"><b>FiestaGuide</b><span>Next.js concept that puts fiesta schedules, vendor locations and street closures in one place (SDG 11).</span></div>
-          <div class="mini rv" style="--mb:#0a6e66;--mi:#fff"><b>MataLinaw</b><span>Gamified vision screening for children that routes parents to verified pediatric optometrists (SDG 3).</span></div>
-        </div>
-      </article>
-    </div>
-    <svg class="ride-jeep jeep" viewBox="0 0 500 300" aria-hidden="true"><use href="#car"/></svg>
-  </section>
-
-  <section class="kit" id="toolkit" aria-labelledby="tk">
-    <h2 id="tk">What I drive with</h2>
-    <div class="card" style="--i:0;--cb:#c8cccf;--ci:#1a1a1a"><div><small>Mobile</small><b>Flutter</b></div><p>Mobile apps that work offline, with progress kept on the device.</p></div>
-    <div class="card" style="--i:1;--cb:#0a524c;--ci:#fff"><div><small>Web</small><b>Next.js + React</b></div><p>Fast frontends and web portals, deployed on Vercel.</p></div>
-    <div class="card" style="--i:2;--cb:#1E3A5F;--ci:#fff"><div><small>Back end</small><b>Python + Supabase</b></div><p>APIs and Postgres databases with row-level security and helper functions.</p></div>
-    <div class="card" style="--i:3;--cb:#d7263d;--ci:#fff"><div><small>Product</small><b>Local first</b></div><p>Proposals built around real community needs and the UN Sustainable Development Goals.</p></div>
-  </section>
-
-  <section class="end" id="last-stop" aria-labelledby="ls">
-    <div class="end-in">
-      <div>
-        <h2 id="ls">Last stop. Let's build something.</h2>
-        <p>Open to OJT, internships and project collaborations.</p>
+  <section id="finale" aria-labelledby="ct">
+    <div class="sticky"><div class="cta" id="cta">
+      <h2 id="ct">Want to build something great?</h2>
+      <div class="links">
+        <a class="main" href="mailto:ibayacj@gmail.com">ibayacj@gmail.com</a>
+        <a href="tel:+639763032417">0976 303 2417</a>
+        <a href="https://github.com/seyjeyyy" target="_blank" rel="noopener">github.com/seyjeyyy</a>
+        <a href="assets/Clarenz-Ibaya-CV-OJT.pdf" target="_blank" rel="noopener">CV (OJT)</a>
+        <a href="assets/Clarenz-Ibaya-CV-with-Photo.pdf" target="_blank" rel="noopener">CV with photo</a>
       </div>
-      <div class="lines">
-        <a href="mailto:ibayacj@gmail.com"><small>Email</small><strong>ibayacj@gmail.com</strong></a>
-        <a href="tel:+639763032417"><small>Phone</small><strong>0976 303 2417</strong></a>
-        <a href="https://github.com/seyjeyyy"><small>GitHub</small><strong>github.com/seyjeyyy</strong></a>
-        <div class="cv"><a href="assets/Clarenz-Ibaya-CV-OJT.pdf" download><small>CV</small><strong>Download OJT CV (PDF)</strong></a><a href="assets/Clarenz-Ibaya-CV-with-Photo.pdf" download><small>CV</small><strong>Download CV with photo (PDF)</strong></a></div>
-      </div>
-    </div>
-    <div>
-      <div class="arrive" aria-hidden="true">
-        <svg class="term" viewBox="0 0 56 200"><use href="#stoppost"/></svg>
-        <svg class="jeep" viewBox="0 0 500 300"><use href="#car"/></svg>
-      </div>
-      <div class="street" aria-hidden="true"></div>
-    </div>
+      <p class="fine">Email ibayacj@gmail.com · Phone 0976 303 2417 · <a href="classic/" style="color:inherit">Classic site</a></p>
+    </div></div>
+    <span id="contact"></span>
   </section>
 </main>
-<div class="morph" aria-hidden="true">
-  <div class="veil"></div>
-  <div class="speed"><i style="top:18%"></i><i style="top:31%;animation-delay:-.2s"></i><i style="top:44%;animation-delay:-.1s"></i><i style="top:57%;animation-delay:-.3s"></i><i style="top:70%;animation-delay:-.15s"></i></div>
-  <svg class="mech" viewBox="0 0 500 500">
-    <g transform="translate(0,164)">
-      <ellipse id="mDust" cx="262" cy="296" rx="200" ry="22" fill="#d9d9d9" opacity="0"/>
-      <g id="mFlame" opacity="0"><path d="M246 84l-70 8 70 8z" fill="#ff9a3c"/><path d="M246 108l-70 8 70 8z" fill="#ff9a3c"/><path d="M246 88l-36 4 36 4zM246 112l-36 4 36 4z" fill="#fff3b0"/></g>
-      <path id="mBody" d="M30 236V206q2-14 22-18l98-6q28-2 46-16l36-20q14-7 34-7h52q20 1 34 11l46 28q14 8 38 10l38 8q20 4 20 18v24q-2 12-18 12H46q-16 0-16-14z" fill="url(#paint)"/>
-      <path id="mGlass" d="M206 170l32-20q12-6 28-6h50q18 2 30 11l38 25H214z" fill="url(#glass)"/>
-      <g id="mCar">
-        <path d="M44 176h74v6H44z" fill="#8e0c1b"/><path d="M58 182v10M104 182v10" stroke="#5c0712" stroke-width="6"/>
-        <path d="M300 145v35" stroke="#8e0c1b" stroke-width="6"/>
-        <path d="M52 198q200-14 418 4" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>
-        <path d="M460 206h26v8q-12 3-26-2z" fill="#fff4cf"/><path d="M30 200h16v12H30z" fill="#ffb3b8"/>
-      </g>
-      <g id="mEyes" opacity="0"><rect x="242" y="-124" width="36" height="10" rx="3" fill="#8ff6ff"/><rect x="236" y="-128" width="48" height="18" rx="6" fill="#8ff6ff" opacity=".3"/></g>
-      <g id="mSparks"></g>
-      <g id="mW1" transform="translate(128,254)"><circle r="38" fill="#141414"/><g class="wheel"><circle r="25" fill="#d5dadd"/><circle r="8" fill="#7d858a"/><path d="M0 -23v14M22 -7l-13 4M14 19l-8-11M-14 19l8-11M-22 -7l13 4" stroke="#7d858a" stroke-width="6" stroke-linecap="round"/></g></g>
-      <g id="mW2" transform="translate(398,254)"><circle r="38" fill="#141414"/><g class="wheel"><circle r="25" fill="#d5dadd"/><circle r="8" fill="#7d858a"/><path d="M0 -23v14M22 -7l-13 4M14 19l-8-11M-14 19l8-11M-22 -7l13 4" stroke="#7d858a" stroke-width="6" stroke-linecap="round"/></g></g>
-    </g>
-  </svg>
-  <p class="morph-hint">Click or press Esc to skip</p>
-</div>
-<div class="egg" aria-live="polite">
-  <svg class="jp jeep-egg" viewBox="0 0 500 300" role="img" aria-label="A jeepney with a Salamat po signboard"><use href="#jeepney"/></svg>
-  <p class="bubble">Beep beep! Para po!</p>
-</div>
-<div class="fx" aria-hidden="true"></div>
-<div class="turbo-lines" aria-hidden="true"><i style="top:22%"></i><i style="top:41%;animation-delay:-.2s"></i><i style="top:63%;animation-delay:-.35s"></i><i style="top:80%;animation-delay:-.1s"></i></div>
-<p class="toast" role="status" aria-live="polite"></p>
-<footer><span>© 2026 Clarenz John T. Ibaya <span class="psst">· Psst, sabihin mo “para”. 12 surprises are hidden here.</span></span><a href="#top">Back to top ↑</a></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { makePost } from './post.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 {
-  const root=document.documentElement;
-  root.classList.add('js');
-  const chips=[...document.querySelectorAll('.chips a')];
-  const mark=id=>{
-    chips.forEach(c=>c.classList.toggle('on',c.hash==='#'+id));
-    const on=chips.find(c=>c.hash==='#'+id),bar=on&&on.parentElement;
-    if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
-    try{history.replaceState(null,'','#'+id)}catch(e){}
-  };
-  const watchSections=sel=>{
-    const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)}),{rootMargin:'-45% 0px -45% 0px'});
-    document.querySelectorAll(sel).forEach(s=>secObs.observe(s));
-  };
+/* ===================== asset configuration (swap files here) ===================== */
+const ASSETS = {
+  model: 'car.glb', race: 'race.json', env: 'env.glb',   // env = night-circuit surroundings exported by tools/blender_track.py
+  audio: { flyby: 'audio/flyby.mp3', revloop: 'audio/revloop.mp3', launch: 'audio/launch.mp3', pursuit: 'audio/pursuit.mp3', pass: 'audio/pass.mp3',
+           exit: 'audio/exit.mp3', idle: 'audio/idle.mp3', radio: 'audio/radio.mp3', garage: 'audio/garage.mp3', arrive: 'audio/arrive.mp3', seat: 'audio/seat.mp3' },
+};
+const PROJECTS = 5;
+const GROUPS = [
+  [['FrontWing_Group', [0, 0, -0.85]]],
+  [['FrontWheel_L', [-0.62, 0, 0]], ['FrontWheel_R', [0.62, 0, 0]]],
+  [['Sidepod_L', [-0.6, 0, 0]], ['Sidepod_R', [0.6, 0, 0]], ['EngineCover', [0, 0.7, 0]]],
+  [['RearWheel_L', [-0.66, 0, 0]], ['RearWheel_R', [0.66, 0, 0]]],
+  [['RearWing_Group', [0, 0.62, 0]]],
+];
+// story time (s) — scrolling through #race moves this clock; the race itself runs on race.json's clock
+const S = { end: 19.2, a: 0.8, b: 1.4, c: 1.9, grid: 2.4, launch: 4.6, chase: 6.0, corner: 7.2, slow: [8.0, 9.8], exit: 10.0, pit: 11.6, inside: 13.7, park: 16.2, strip: [16.6, 18.6] };
+const SIM_KNOTS = [[0, 0], [4.6, 4.3], [8.0, 7.7], [9.8, 8.5], [11.6, 10.3]];   // story -> race time (with the Turn 1 slow motion)
+const GO = { x: 70, z: -90 };                                                   // our garage box, beside the pit lane
 
-  const init=()=>{
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!window.gsap||!window.ScrollTrigger||reduce){watchSections('.panel,#toolkit,#last-stop');return}
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ignoreMobileResize:true,autoRefreshEvents:'visibilitychange,DOMContentLoaded,load'});
-    let VH=innerHeight,VW=innerWidth;
-    addEventListener('resize',()=>{
-      // only a real layout change (width / rotation) re-measures; toolbar show/hide doesn't
-      if(Math.abs(innerWidth-VW)>40||Math.abs(innerHeight-VH)>220){VW=innerWidth;VH=innerHeight;ScrollTrigger.refresh()}
-    });
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const POSTER = new URLSearchParams(location.search).has('poster');
+const DEBUG = new URLSearchParams(location.search).has('debug');
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const smooth = (x, a, b) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const glideEase = x => { const u = 1 - Math.pow(1 - x, 1.35); return u * u * (3 - 2 * u); };
+const seatEase = x => (1 - Math.pow(1 - x, 3)) * (x < 0.2 ? smooth(x, 0, 0.2) : 1);
+const simT = T => { for (let i = 0; i < SIM_KNOTS.length - 1; i++) { const [a, s0] = SIM_KNOTS[i], [b, s1] = SIM_KNOTS[i + 1]; if (T <= b) return s0 + (s1 - s0) * (T - a) / (b - a); } const [a, s0] = SIM_KNOTS[SIM_KNOTS.length - 1]; return s0 + (T - a); };
+const statusEl = $('status');
+if (POSTER) document.body.classList.add('poster');
+gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(0);
 
-    // smooth, gliding scroll
-    let lenis=null,stepper=null;
-    if(window.Lenis){
-      lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:true,virtualScroll:d=>stepper?stepper(d):true});
-      lenis.on('scroll',ScrollTrigger.update);
-      gsap.ticker.add(t=>lenis.raf(t*1000));
-      gsap.ticker.lagSmoothing(0);
+/* ===================== sound: layers that follow the scroll ===================== */
+const SND = {
+  ctx: null, on: false, buf: {}, loops: {}, master: null, armed: {}, last: {}, prevT: 0, passSrc: null, passF: null,
+  async enable() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      this.ctx = new AC(); this.master = this.ctx.createGain();
+      const comp = this.ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 3;
+      this.master.connect(comp).connect(this.ctx.destination);
+      await Promise.all(Object.entries(ASSETS.audio).map(async ([k, url]) => { try { const r = await fetch(url); this.buf[k] = await this.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {} }));
+      for (const k of ['revloop', 'pursuit', 'idle', 'garage']) if (this.buf[k]) {
+        const s = this.ctx.createBufferSource(); s.buffer = this.buf[k]; s.loop = true; const g = this.ctx.createGain(); g.gain.value = 0;
+        s.connect(g).connect(this.master); s.start(); this.loops[k] = { s, g };
+      }
     }
-    const glideTo=y=>lenis?lenis.scrollTo(y,{duration:1.4,easing:t=>1-Math.pow(1-t,4)}):window.scrollTo({top:y,behavior:'smooth'});
-    let lockY=null;
-    ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!root.classList.contains('morphing'))lockY=null},{passive:true}));
+    await this.ctx.resume(); this.on = true; this.master.gain.setTargetAtTime(0.9, this.ctx.currentTime, 0.05); return true;
+  },
+  disable() { this.on = false; if (this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05); },
+  once(k, v = 1) { if (!this.on || !this.buf[k]) return null; const s = this.ctx.createBufferSource(); s.buffer = this.buf[k]; const g = this.ctx.createGain(); g.gain.value = v; s.connect(g).connect(this.master); s.start(); this.last[k] = this.ctx.currentTime; return s; },
+  loop(k, gain, rate = 1, tc = 0.15) { const L = this.loops[k]; if (!L) return; const t = this.ctx.currentTime; L.g.gain.setTargetAtTime(this.on ? gain : 0, t, tc); L.s.playbackRate.setTargetAtTime(rate, t, 0.12); },
+  // fire a one-shot only on a forward crossing; re-arm only well before it, so scrolling back never replays it backwards
+  cross(k, T, at, rearm, v = 1) {
+    if (T < rearm) this.armed[k] = true;
+    if (this.armed[k] !== false && this.prevT < at && T >= at) { this.armed[k] = false; return this.once(k, v); }
+    return null;
+  },
+  update(T, inRace, garageLevel) {
+    if (!this.ctx || !this.on) { this.prevT = T; return; }
+    const now = this.ctx.currentTime;
+    if (inRace) {
+      this.cross('flyby', T, 0.15, 0.05, 0.9);
+      const lit = T >= S.grid && T < S.launch ? LIGHTS.filter(x => T >= x).length : 0;
+      this.loop('revloop', T >= S.grid - 0.2 && T < S.launch ? 0.35 + 0.13 * lit : 0, 0.7 + 0.065 * lit, 0.08);
+      this.cross('launch', T, S.launch, S.launch - 0.6, 1.0);
+      const sinceLaunch = this.last.launch ? now - this.last.launch : 9;
+      this.loop('pursuit', T >= S.launch && T < S.corner && sinceLaunch > 2.3 ? 0.85 : 0, 1, 0.1);
+      const p = this.cross('pass', T, S.corner, S.corner - 0.5, 1.0); if (p) { this.passSrc = p; }
+      if (this.passSrc) { const slow = T >= S.slow[0] && T < S.slow[1]; this.passSrc.playbackRate.setTargetAtTime(slow ? 0.62 : 1, now, 0.12); }
+      this.cross('exit', T, S.exit, S.exit - 0.5, 1.0);
+      this.cross('radio', T, S.pit, S.pit - 0.5, 0.9);
+      this.loop('idle', T >= S.pit && T < S.park + 0.3 ? 0.55 * (1 - smooth(T, S.park - 0.6, S.park + 0.3)) : 0, lerp(0.95, 0.7, smooth(T, S.pit, S.park)), 0.12);
+      this.cross('arrive', T, S.strip[0], S.strip[0] - 0.4, 0.55);
+    } else { ['revloop', 'pursuit', 'idle'].forEach(k => this.loop(k, 0)); }
+    this.loop('garage', garageLevel, 1, 0.6);
+    this.prevT = T;
+  }
+};
+const LIGHTS = [2.6, 2.9, 3.2, 3.5, 3.8].map(s => SIM_KNOTS[0][0] + (s / 4.3) * 4.6);   // light-up times in story time
+$('sound').addEventListener('click', async () => {
+  const b = $('sound');
+  if (!SND.on) { const ok = await SND.enable(); if (!ok) { b.textContent = 'Sound unavailable'; b.disabled = true; return; } } else SND.disable();
+  b.setAttribute('aria-pressed', String(SND.on)); b.textContent = SND.on ? 'Sound on' : 'Sound off';
+});
+document.addEventListener('visibilitychange', () => { if (!SND.ctx) return; if (document.hidden) SND.ctx.suspend(); else if (SND.on) SND.ctx.resume(); });
 
+/* ===================== scrolling with a glide ===================== */
+let lenis = null;
+if (window.Lenis && !reduce) {
+  lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.85, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+}
+const goTo = (target, immediate = false) => { if (lenis) lenis.scrollTo(target, { immediate, duration: immediate ? 0 : 1.8 }); else (typeof target === 'number' ? scrollTo(0, target) : target.scrollIntoView()); };
+$('skip').addEventListener('click', e => { e.preventDefault(); goTo($('projects'), false); });
+$('toContact').addEventListener('click', e => { e.preventDefault(); goTo(document.body.scrollHeight, false); });
 
-    // split statement into words (our own fixed text)
-    const st=document.querySelector('.manifesto p');
-    st.querySelectorAll('em').forEach(e=>e.dataset.hl='1');
-    const words=[];
-    st.childNodes.forEach(n=>{
-      const hl=n.nodeType===1;
-      (n.textContent||'').split(/(\s+)/).forEach(t=>{
-        if(!t)return;
-        if(/^\s+$/.test(t)){words.push(document.createTextNode(' '));return}
-        const s=document.createElement(hl?'em':'span');s.className='w';s.textContent=t;words.push(s);
-      });
-    });
-    st.replaceChildren(...words);
+/* ===================== 3D ===================== */
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: POSTER }); }
+catch (e) { statusEl.textContent = '3D is unavailable on this device; the projects and contact links work as usual.'; }
+const RACE_VH = 62;                       // viewport heights of scroll per second of story
+$('race').style.height = (S.end * RACE_VH) + 'svh';
+const story = { target: 0, T: 0 };      // scroll position -> story clock, eased once more for a cinematic glide
+const G = { v: [0, 0, 0, 0, 0], asm: 0 };
 
-    gsap.to('.bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+if (renderer) {
+const desktop = () => innerWidth >= 900;
+renderer.setPixelRatio(Math.min(devicePixelRatio, desktop() ? 1.5 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+RectAreaLightUniformsLib.init();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 700);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const panel = (s, w, h, x, y, z, rx, ry, col, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); s.add(m); };
+const envFrom = build => { const s = new THREE.Scene(); build(s); return pmrem.fromScene(s, 0.02).texture; };
+// night circuit: a dark sky with rows of floodlight heads, so the glossy paint picks up crisp highlights
+const ENV_NIGHT = envFrom(s => { s.background = new THREE.Color('#04060c');
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; panel(s, 3.2, 1.3, Math.cos(a) * 24, 13 + (i % 3) * 2, Math.sin(a) * 24, -0.5, -a + Math.PI / 2, '#eef3ff', 16); }
+  panel(s, 60, 60, 0, 22, 0, Math.PI / 2, 0, '#1a2140', 0.6); panel(s, 90, 6, 0, 2, -40, 0, 0, '#3a2c3a', 0.8); panel(s, 90, 6, 0, 2, 40, 0, 0, '#2a2f48', 0.8); panel(s, 60, 60, 0, -3, 0, Math.PI / 2, 0, '#1b1c22', 0.7); });
+const ENV_GARAGE = envFrom(s => { s.background = new THREE.Color('#050506'); [-1.6, 0, 1.6].forEach(x => panel(s, 0.4, 10, x, 5, 0, Math.PI / 2, 0, '#fff1de', 6)); panel(s, 10, 0.5, 0, 2.4, -7, 0, 0, '#ffe9cc', 2.5); panel(s, 0.7, 3.5, 7, 2.2, 1, 0, -Math.PI / 2, '#ffffff', 2.5); });
+const sky = new THREE.Color('#0b0e1c'), charcoal = new THREE.Color('#09090b');
 
-    // hero: car departs
-    gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>'+='+Math.round(VH*.8),scrub:true,pin:true,invalidateOnRefresh:true}})
-      .to('.hero .jeep',{x:()=>VW,ease:'power1.in'},0)
-      .to('.hero .far',{x:-60,ease:'none'},0)
-      .to('.hero .near',{x:-160,ease:'none'},0)
-      .to('.hero .copy',{y:-80,opacity:.15,ease:'none'},0)
-      .to('.hint',{opacity:0,ease:'none'},0);
+function canvasTex(w, h, draw, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+const asphaltTex = canvasTex(256, 256, g => { g.fillStyle = '#2a2c30'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 9000; i++) { const v = 30 + Math.random() * 30 | 0; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(Math.random() * 256, Math.random() * 256, 1.3, 1.3); } }, true);
+const concreteTex = canvasTex(256, 256, g => { g.fillStyle = '#c9c6bd'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 6000; i++) { const v = 185 + Math.random() * 30 | 0; g.fillStyle = `rgb(${v},${v - 2},${v - 8})`; g.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5); } }, true);
+const world = new THREE.Group(); scene.add(world);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95, color: '#4d4f56' }));
+concreteTex.repeat.set(240, 240); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; world.add(ground);
+const paint = new THREE.MeshStandardMaterial({ color: '#f2f2ee', roughness: 0.6 });
+const dark = new THREE.MeshStandardMaterial({ color: '#15171b', roughness: 0.5, metalness: 0.4 });
+const lights = [];
+let RD = null;
+function centre(s) {
+  const L = RD.track.straight, R = RD.track.radius, arc = R * Math.PI / 2;
+  if (s <= L) return { x: 0, z: s, nx: 1, nz: 0 };
+  if (s <= L + arc) { const th = (s - L) / R; return { x: -R + R * Math.cos(th), z: L + R * Math.sin(th), nx: Math.cos(th), nz: Math.sin(th) }; }
+  return { x: -R - (s - L - arc), z: L + R, nx: 0, nz: 1 };
+}
+const at = (s, d) => { const c = centre(s); return [c.x + c.nx * d, c.z + c.nz * d]; };
+function ribbonFn(f, s0, s1, d0, d1, y, mat, uvScale = 1, step = 1) {
+  const pos = [], uv = [], idx = []; let n = 0;
+  for (let s = s0; s <= s1 + 1e-6; s += step) {
+    const a = f(s, d0), b = f(s, d1); pos.push(a[0], y, a[1], b[0], y, b[1]); uv.push(0, s / uvScale, (d1 - d0) / uvScale, s / uvScale);
+    if (n) idx.push(2 * n - 2, 2 * n, 2 * n - 1, 2 * n - 1, 2 * n, 2 * n + 1); n++;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; world.add(m); return m;
+}
+const ribbon = (...a) => ribbonFn(at, ...a);
+const asphalt = new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.88, envMapIntensity: 0.4 });
+// sponsor boards carry the owner's own names (no real brands)
+const NAMES = ['CJ', 'SEYJEY', 'IBAYA RACING', 'TINIG TURO', 'PAWSCONNECT', 'FAIRPLAY', 'VOCALMIRROR'];
+const FONT = 'italic 800 104px "Saira Condensed", "Arial Narrow", sans-serif';
+let bannerTex = null;
+function makeBannerTex() {
+  const pal = [['#0f1c3f', '#f4f6f8'], ['#c8102e', '#ffffff'], ['#0a0b0e', '#f4f6f8'], ['#f4f6f8', '#0f1c3f']];
+  return canvasTex(4096, 160, (g, w, h) => {
+    g.font = FONT; const ws = NAMES.map(n => g.measureText(n).width + 150), k = w / ws.reduce((a, b) => a + b, 0); let x = 0;
+    NAMES.forEach((n, i) => { const [bg, fg] = pal[i % pal.length], bw = ws[i] * k; g.fillStyle = bg; g.fillRect(x, 0, bw + 1, h); g.fillStyle = fg; g.save(); g.translate(x + bw / 2, h / 2 + 36); g.scale(k, 1); g.textAlign = 'center'; g.fillText(n, 0, 0); g.restore(); x += bw; });
+  }, true);
+}
+function nameMat(len) {                                 // one tile holds all seven names, about 30 m long
+  bannerTex = bannerTex || makeBannerTex(); const t = bannerTex.clone(); t.needsUpdate = true; t.repeat.set(len / 30, 1);
+  return new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: '#ffffff', emissiveIntensity: 0.7, roughness: 0.6, side: THREE.DoubleSide });
+}
+function buildTrack() {
+  const H = RD.track.half, L = RD.track.straight, arcLen = RD.track.radius * Math.PI / 2;
+  ribbon(-60, 260, -H, H, 0, asphalt, 4);
+  ribbon(-60, 260, H - 0.28, H - 0.08, 0.006, paint); ribbon(-60, 260, -H + 0.08, -H + 0.28, 0.006, paint);
+  ribbon(-26, 34, -0.09, 0.09, 0.006, paint);
+  for (let k = 0; k < 5; k++) for (const [d, s0] of [[-1.7, -9 * k], [1.7, 4.6 - 9 * k]]) {
+    ribbon(s0 + 2.55, s0 + 2.75, d - 0.95, d + 0.95, 0.006, paint);
+    ribbon(s0 + 1.6, s0 + 2.7, d - 1.05, d - 0.9, 0.006, paint); ribbon(s0 + 1.6, s0 + 2.7, d + 0.9, d + 1.05, 0.006, paint);
+  }
+  // dashed speed markings along the straight: they streak under the nose onboard
+  for (let s = 6; s < L - 4; s += 6) ribbon(s, s + 2.4, 4.0, 4.18, 0.006, paint);
+  const red = new THREE.MeshStandardMaterial({ color: '#d21f2b', roughness: 0.55 }), white = new THREE.MeshStandardMaterial({ color: '#f4f4f0', roughness: 0.55 });
+  for (let s = L - 6, i = 0; s < L + arcLen + 6; s += 1.1, i++) ribbon(s, s + 1.1, -H - 0.9, -H + 0.05, 0.03, i % 2 ? red : white, 1, 0.55);
+  for (let s = L - 4, i = 0; s < L + arcLen + 8; s += 1.1, i++) ribbon(s, s + 1.1, H - 0.05, H + 0.8, 0.03, i % 2 ? red : white, 1, 0.55);
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#e9e9e4', roughness: 0.7 }), stripe = new THREE.MeshStandardMaterial({ color: '#1f2a44', roughness: 0.6 });
+  for (let s = -60; s < L - 6; s += 6) {
+    const [x, z] = at(s + 3, H + 2.2); const w = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.05, 5.9), wallMat); w.position.set(x, 0.52, z); w.castShadow = w.receiveShadow = true; world.add(w);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.18, 5.9), stripe); b.position.set(x, 0.86, z); world.add(b);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.6, 0.06), stripe); p.position.set(x, 2.3, z - 2.9); world.add(p);
+  }
+  [3, 2, 1].forEach((n, i) => {
+    const tex = canvasTex(128, 192, (g, w, h) => { g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f2a44'; for (let j = 0; j < n; j++) g.fillRect(14, 22 + j * 52, w - 28, 30); });
+    const [x, z] = at(L - 46 + i * 15, H + 3.4);
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.65), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, side: THREE.DoubleSide }));
+    board.position.set(x, 1.5, z); board.rotation.y = Math.PI; world.add(board);
+  });
+  for (let s = L + arcLen + 2; s < 230; s += 3) { const [x, z] = at(s, -H - 6); const m = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.9, 0.9), new THREE.MeshStandardMaterial({ color: (s / 3 | 0) % 2 ? '#1c1d20' : '#e2e2dc', roughness: 0.8 })); m.position.set(x, 0.45, z); world.add(m); }
+  // night-race dressing: teal run-off beyond the kerbs, the pit lane behind the wall, and our names on the wall
+  const teal = new THREE.MeshStandardMaterial({ color: '#0e7c76', roughness: 0.75 });
+  ribbon(L - 4, L + arcLen + 40, H + 0.8, H + 5, 0.004, teal, 1, 0.8); ribbon(L - 2, L + arcLen + 12, -H - 0.9, -H - 5.5, 0.004, teal, 1, 0.8);
+  ribbon(-60, L - 4, -H - 0.3, -H - 2.6, 0.004, teal, 4);
+  ribbon(-60, 72, H + 2.5, H + 9.8, 0.002, asphalt, 4); ribbon(-60, 72, H + 5.4, H + 5.55, 0.007, paint, 4);
+  const wb = new THREE.Mesh(new THREE.PlaneGeometry(L + 54, 0.6), nameMat(L + 54)); const [wx, wz] = at((L - 66) / 2, H + 2.2 - 0.27);
+  wb.position.set(wx, 0.45, wz); wb.rotation.y = -Math.PI / 2; world.add(wb);
+  const [gx, gz] = at(24, 0);
+  const gantry = new THREE.Group(); gantry.position.set(gx, 0, gz); world.add(gantry);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(16.5, 0.6, 0.5), dark); beam.position.y = 6.2; gantry.add(beam);
+  [-8, 8].forEach(x => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.4, 0.4), dark); p.position.set(x, 3.2, 0); gantry.add(p); });
+  for (let i = 0; i < 5; i++) {
+    const x = (i - 2) * 1.35; const box = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.7, 0.4), dark); box.position.set(x, 5.1, -0.2); gantry.add(box);
+    for (const y of [5.5, 4.75]) { const lens = new THREE.Mesh(new THREE.CircleGeometry(0.3, 32), new THREE.MeshStandardMaterial({ color: '#1a0405', emissive: '#ff1a2e', emissiveIntensity: 0, roughness: 0.3 })); lens.position.set(x, y, -0.41); lens.rotation.y = Math.PI; gantry.add(lens); lights.push(lens); }
+  }
+}
+// ---- pit lane + our garage box ----
+const PIT = { z: GO.z - 9, x0: GO.x - 70, r: 5 };
+function pitPath(u) {           // u = 0..1 along the pit-lane path into the box; returns x, z, yaw
+  const L1 = (GO.x - PIT.r) - PIT.x0, Larc = PIT.r * Math.PI / 2, L2 = (GO.z) - (PIT.z + PIT.r), Lt = L1 + Larc + L2;
+  const s = Lt * (1 - (1 - u) * (1 - u));         // steady braking to a stop on the marks
+  if (s <= L1) return { x: PIT.x0 + s, z: PIT.z, yaw: Math.PI / 2, s };
+  if (s <= L1 + Larc) { const th = (s - L1) / PIT.r; const cx = GO.x - PIT.r, cz = PIT.z + PIT.r; return { x: cx + PIT.r * Math.sin(th), z: cz - PIT.r * Math.cos(th), yaw: Math.PI / 2 - th, s }; }
+  return { x: GO.x, z: PIT.z + PIT.r + (s - L1 - Larc), yaw: 0, s };
+}
+const roomMat = new THREE.MeshStandardMaterial({ color: '#1a1b1f', roughness: 0.85 });
+function buildPit() {
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(150, 12), asphalt.clone()); lane.material.map = asphaltTex.clone(); lane.material.map.repeat.set(38, 3); lane.material.map.needsUpdate = true;
+  lane.rotation.x = -Math.PI / 2; lane.position.set(GO.x - 20, 0.001, PIT.z - 1); lane.receiveShadow = true; world.add(lane);
+  const line = new THREE.Mesh(new THREE.PlaneGeometry(150, 0.18), paint); line.rotation.x = -Math.PI / 2; line.position.set(GO.x - 20, 0.006, PIT.z - 4.5); world.add(line);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(150, 6), new THREE.MeshStandardMaterial({ color: '#4a4c52', roughness: 0.8 })); apron.rotation.x = -Math.PI / 2; apron.position.set(GO.x - 20, 0.003, GO.z - 3); apron.receiveShadow = true; world.add(apron);
+  // garage row: our open box and closed neighbours
+  const front = GO.z - 6, back = GO.z + 9, h = 4.8, W = 16;
+  const wall = (w, hh, d, x, y, z, mat = roomMat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; world.add(m); return m; };
+  const facade = new THREE.MeshStandardMaterial({ color: '#2a3247', roughness: 0.7 }), shutter = new THREE.MeshStandardMaterial({ color: '#8d939d', roughness: 0.5, metalness: 0.3 });
+  for (let i = -3; i <= 3; i++) {
+    const cx = GO.x + i * W;
+    if (i !== 0) { wall(W - 0.4, h, 0.3, cx, h / 2, front, shutter); }
+    wall(0.4, h, back - front, cx - W / 2, h / 2, (front + back) / 2);
+  }
+  wall(W * 7, 0.4, back - front + 0.4, GO.x, h + 0.2, (front + back) / 2, facade);   // roof
+  wall(W * 7, h, 0.3, GO.x, h / 2, back);                                             // back wall
+  wall(W, 0.9, 0.3, GO.x, h - 0.45, front, facade);                                   // lintel over our door
+  const lampRow = new THREE.Mesh(new THREE.BoxGeometry(W * 7, 0.12, 0.14), new THREE.MeshBasicMaterial({ color: '#fff1dc' })); lampRow.position.set(GO.x, h - 0.05, front - 0.25); world.add(lampRow);
+  const pb = new THREE.Mesh(new THREE.PlaneGeometry(W * 7, 0.55), nameMat(W * 7)); pb.position.set(GO.x, h + 0.75, front - 0.22); pb.rotation.y = Math.PI; world.add(pb);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.4, back - front), new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.42, metalness: 0.1, envMapIntensity: 0.25 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(GO.x, 0.004, (front + back) / 2); floor.receiveShadow = true; world.add(floor);
+  const tube = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 9), new THREE.MeshBasicMaterial({ color: '#fff4e4' })); tube.position.set(GO.x, h - 0.5, GO.z + 1); world.add(tube);
+  const strip = new THREE.RectAreaLight('#ffe9d2', 10, 0.6, 9); strip.position.set(GO.x, h - 0.6, GO.z + 1); strip.lookAt(GO.x, 0, GO.z + 1); world.add(strip);
+  gSpot.position.set(GO.x, h - 0.6, GO.z + 1.2); gSpot.target.position.set(GO.x, 0, GO.z + 1); world.add(gSpot, gSpot.target);
+  farRim.position.set(GO.x - 4.6, 1.6, GO.z - 5); farRim.target.position.set(GO.x, 0.75, GO.z + 0.2); world.add(farRim, farRim.target);
+  // parking marks and the team's name on the back wall
+  for (const dx of [-1.3, 1.3]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 4), paint); m.rotation.x = -Math.PI / 2; m.position.set(GO.x + dx, 0.008, GO.z); world.add(m); }
+  const sign = canvasTex(1024, 160, (g, w, hh) => { g.fillStyle = '#121318'; g.fillRect(0, 0, w, hh); g.fillStyle = '#d3122f'; g.fillRect(0, hh - 14, w, 14); g.fillStyle = '#eef1f5'; g.font = 'italic 800 92px "Saira Condensed", sans-serif'; g.fillText('IBAYA RACING', 40, 110); });
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1), new THREE.MeshStandardMaterial({ map: sign, roughness: 0.6 })); sg.position.set(GO.x, 3.2, back - 0.17); sg.rotation.y = Math.PI; world.add(sg);
+}
+const gSpot = new THREE.SpotLight('#fff1e0', 150, 14, 0.9, 0.85, 2); gSpot.castShadow = true; gSpot.shadow.mapSize.set(1024, 1024);
+const farRim = new THREE.SpotLight('#dfe8ff', 0, 16, 0.45, 0.8, 2);
+const hemi = new THREE.HemisphereLight('#5a6c9c', '#15151b', 0.55); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#eaf1ff', 2.9); sun.castShadow = true;            // the floodlight bank that follows the car
+const fill = new THREE.DirectionalLight('#ffd6ad', 0.7); fill.position.set(-30, 25, 20); scene.add(fill);   // warm spill from the other side
+sun.shadow.mapSize.set(desktop() ? 2048 : 1024, desktop() ? 2048 : 1024);
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
 
-    // statement fills word by word
-    gsap.fromTo('.manifesto .w',{opacity:.14},{opacity:1,stagger:.1,ease:'none',
-      scrollTrigger:{trigger:'.manifesto',start:'top 20%',end:'bottom bottom',scrub:true}});
+// ---- particles: tyre smoke at the launch, sparks under braking (deterministic from the race clock) ----
+const puff = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,.9)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+const smoke = [], sparks = [];
+for (let i = 0; i < 48; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: '#d9d9d6', transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; scene.add(s); smoke.push(s); }
+for (let i = 0; i < 40; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: '#ffb347', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); s.visible = false; scene.add(s); sparks.push(s); }
+const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 
-    const track=document.querySelector('.track');
-    const panels=gsap.utils.toArray('.panel');
-    let ride=null;
-    const mm=gsap.matchMedia();
+// ---- night sky dome (follows the camera) ----
+const skyTex = canvasTex(1024, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#02030a'], [0.3, '#050817'], [0.44, '#111833'], [0.5, '#2b2440'], [0.53, '#0b0c14'], [1, '#050506']].forEach(([o, c]) => gr.addColorStop(o, c));
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 700; i++) { const y = Math.random() ** 1.6 * h * 0.42; g.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.6 * (1 - y / (h * 0.42))})`; const r = Math.random() < 0.06 ? 1.6 : 0.8; g.fillRect(Math.random() * w, y, r, r); }
+});
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(650, 48, 24), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }));
+skyDome.renderOrder = -1; scene.add(skyDome);
 
-    mm.add('(min-width:1px)',()=>{
-      root.classList.add('h');
-      document.querySelector('.lane').style.display='';
-      const dist=()=>track.scrollWidth-VW;
-      gsap.set('.ride',{backgroundColor:'#c8cccf',color:'#1a1a1a'});
-      ride=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.ride',start:'top top',end:()=>'+='+dist()*(VW<861?1.6:1),scrub:true,pin:true,invalidateOnRefresh:true}});
-      panels.forEach(p=>{
-        ScrollTrigger.create({trigger:p,containerAnimation:ride,start:'left 55%',end:'right 55%',
-          onToggle:s=>{if(s.isActive){gsap.to('.ride',{backgroundColor:p.dataset.bg,color:p.dataset.ink,duration:.5,overwrite:true});mark(p.id)}}});
-        const dev=p.querySelector('.device');
-        if(dev&&!dev.classList.contains('minis'))gsap.from(dev,{y:120,rotate:-6,opacity:0,ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:ride,start:'left 90%',end:'left 30%',scrub:true}});
-        const rv=p.querySelectorAll('.rv');
-        if(rv.length)gsap.from(rv,{x:90,opacity:0,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:ride,start:'left 85%',end:'left 25%',scrub:true}});
-      });
-      return ()=>{root.classList.remove('h');document.querySelector('.lane').style.display='none';ride=null;gsap.set('.ride',{clearProps:'all'})};
-    });
-
-    ['#toolkit','#last-stop'].forEach(id=>ScrollTrigger.create({trigger:id,start:'top 50%',end:'bottom 50%',onToggle:s=>{if(s.isActive)mark(id.slice(1))}}));
-
-    // page-wide glide: every scroll gesture travels to the next scene in that direction
-    const PTS=[];
-    const docTop=el=>el.getBoundingClientRect().top+scrollY;
-    const computePoints=()=>{
-      const max=ScrollTrigger.maxScroll(window),out=[0];
-      const heroST=ScrollTrigger.getAll().find(t=>t.pin===document.querySelector('.hero'));
-      if(heroST)out.push(heroST.end);
-      const man=document.querySelector('.manifesto');
-      out.push(docTop(man),docTop(man)+man.offsetHeight-man.querySelector('.stick').offsetHeight);
-      if(ride){const st=ride.scrollTrigger,d=track.scrollWidth-VW;panels.forEach(p=>out.push(st.start+Math.min(1,p.offsetLeft/d)*(st.end-st.start)))}
-      else panels.forEach(p=>out.push(docTop(p)));
-      const kit=document.getElementById('toolkit'),h2=kit.querySelector('h2');
-      out.push(docTop(kit));
-      let nat=docTop(h2)+h2.offsetHeight+28;
-      kit.querySelectorAll('.card').forEach((c,i)=>{out.push(nat-(90+i*22));nat+=c.offsetHeight+28});
-      out.push(docTop(document.getElementById('last-stop')),max);
-      PTS.length=0;
-      out.map(y=>Math.round(Math.min(max,Math.max(0,y)))).sort((a,b)=>a-b).forEach(y=>{if(!PTS.length||y-PTS[PTS.length-1]>40)PTS.push(y)});
-    };
-    // snappy stepping: the first flick of a gesture glides straight to the next scene
-    let gliding=false,queued=0,lastEnd=0,lastWheel=0,prevAbs=0,touchAcc=0,touchStepped=false;
-    const nextPoint=(from,dir)=>{
-      if(dir>0){const n=PTS.find(q=>q>from+6);return n===undefined?PTS[PTS.length-1]:n}
-      for(let i=PTS.length-1;i>=0;i--)if(PTS[i]<from-6)return PTS[i];
-      return 0;
-    };
-    const ease=t=>t>=1?1:1-Math.pow(2,-9*t);
-    const step=dir=>{
-      if(!lenis||!PTS.length||root.classList.contains('morphing'))return;
-      if(gliding){queued=dir;return}
-      const real=Math.round(window.scrollY);
-      if(Math.abs(lenis.animatedScroll-real)>2)lenis.scrollTo(real,{immediate:true,force:true});
-      const from=real,target=nextPoint(from,dir);
-      if(Math.abs(target-from)<2){if(dir>0&&from>=PTS[PTS.length-1]-4&&++endHits>=3){endHits=0;endOfRoad&&endOfRoad()}return}
-      endHits=0;
-      gliding=true;queued=0;lockY=null;
-      const dur=Math.min(.85,.5+Math.abs(target-from)/6000)*(root.classList.contains('turbo')?.55:1);
-      const end=()=>{if(!gliding)return;gliding=false;lastEnd=performance.now();if(queued){const q=queued;queued=0;step(q)}};
-      lenis.scrollTo(target,{duration:dur,easing:ease,lock:true,force:true,onComplete:end});
-      setTimeout(end,dur*1000+250);
-    };
-    stepper=d=>{
-      const e=d.event;
-      if(e.target&&e.target.closest&&e.target.closest('.chips'))return false;
-      // only block real scroll input; leave touchstart/touchend alone so taps still become clicks
-      if(e.cancelable&&(e.type==='wheel'||e.type==='touchmove'))e.preventDefault();
-      if(root.classList.contains('morphing'))return false;
-      const now=performance.now();
-      if(e.type==='wheel'){
-        const a=Math.abs(e.deltaY)||Math.abs(e.deltaX);
-        if(a<1)return false;
-        const quiet=now-lastWheel>160,spike=a>prevAbs*1.6+4;
-        const mouse=e.deltaMode===1||(a>=50&&Number.isInteger(e.deltaY));
-        lastWheel=now;prevAbs=a;
-        const dir=Math.sign(e.deltaY||e.deltaX);
-        if(mouse){gliding?(queued=dir):step(dir);return false}
-        if(!gliding&&(quiet||spike)&&now-lastEnd>90)step(dir);
-        return false;
+// ---- fireworks over the circuit as we take the win (deterministic from story time) ----
+const FW = [[10.62, -175, 36, 108, '#ff3048'], [10.78, -150, 46, 72, '#ffffff'], [10.92, -205, 42, 128, '#5fa8ff'], [11.05, -168, 54, 92, '#ffd36a'],
+            [11.2, -190, 30, 80, '#ff3048'], [11.33, -140, 40, 122, '#ffffff'], [11.46, -215, 50, 100, '#5fa8ff'], [11.58, -160, 34, 132, '#ffd36a']];
+const FW_N = 70, FW_TR = 3, fwPos = new Float32Array(FW.length * (FW_N * FW_TR + 1) * 3), fwCol = new Float32Array(fwPos.length);
+const fwGeo = new THREE.BufferGeometry(); fwGeo.setAttribute('position', new THREE.BufferAttribute(fwPos, 3)); fwGeo.setAttribute('color', new THREE.BufferAttribute(fwCol, 3));
+const fireworks = new THREE.Points(fwGeo, new THREE.PointsMaterial({ size: 2.6, map: puff, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+fireworks.frustumCulled = false; scene.add(fireworks);
+const fwc = new THREE.Color();
+function fireworksAt(T) {
+  let k = 0, any = false;
+  const put = (x, y, z, c, a) => { fwPos[k] = x; fwPos[k + 1] = y; fwPos[k + 2] = z; fwCol[k] = c.r * a; fwCol[k + 1] = c.g * a; fwCol[k + 2] = c.b * a; k += 3; };
+  FW.forEach(([tb, ox, oy, oz, col], b) => {
+    fwc.set(col); const a0 = (T - tb) * 2.3;                       // age in burst-seconds
+    if (a0 > -0.45 && a0 < 0) { any = true; put(ox, oy - 28 * (-a0 / 0.45), oz, fwc, 1); } else put(0, -999, 0, fwc, 0);   // the rocket climbing
+    for (let i = 0; i < FW_N; i++) {
+      const u = hash(b * 97 + i) * 2 - 1, th = hash(b * 31 + i * 7) * Math.PI * 2, r = Math.sqrt(1 - u * u), sp = 10 + hash(i * 13 + b) * 4;
+      for (let j = 0; j < FW_TR; j++) {
+        const a = a0 - j * 0.06;
+        if (a <= 0 || a > 1.9) { put(0, -999, 0, fwc, 0); continue; }
+        any = true; const e = sp * (1 - Math.exp(-3.2 * a));
+        const fade = Math.pow(1 - a / 1.9, 1.4) * (1 - j / FW_TR) * (0.75 + 0.25 * Math.sin(a * 40 + i));
+        put(ox + r * Math.cos(th) * e, oy + u * e - 2.6 * a * a, oz + r * Math.sin(th) * e, a < 0.12 ? fwc.clone().lerp(new THREE.Color('#ffffff'), 0.7) : fwc, fade * 1.6);
       }
-      if(e.type==='touchmove'){
-        touchAcc+=d.deltaY;
-        if(!touchStepped&&Math.abs(touchAcc)>36){touchStepped=true;step(Math.sign(touchAcc))}
-      }
-      return false;
-    };
-    addEventListener('touchstart',()=>{touchAcc=0;touchStepped=false},{passive:true});
-    addEventListener('keydown',e=>{
-      if(e.target.closest&&e.target.closest('input,textarea'))return;
-      const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1,Home:-9,End:9}[e.key];
-      if(!k||!lenis)return;
-      e.preventDefault();
-      if(Math.abs(k)===9){glideTo(k>0?PTS[PTS.length-1]:0);return}
-      step(e.shiftKey&&e.key===' '?-1:k);
-    });
-    ScrollTrigger.addEventListener('refresh',()=>{computePoints();if(lenis)lenis.resize()});
-    computePoints();
+    }
+  });
+  fireworks.visible = any; if (any) { fwGeo.attributes.position.needsUpdate = true; fwGeo.attributes.color.needsUpdate = true; }
+}
 
-    // terminal: car arrives
-    gsap.fromTo('.arrive .jeep',{x:()=>-innerWidth*.7},{x:0,ease:'power2.out',scrollTrigger:{trigger:'.end',start:'top 90%',end:'top 15%',scrub:.5,invalidateOnRefresh:true}});
+// ---- the night-circuit surroundings (Blender: tools/blender_track.py -> env.json), merged per material ----
+let crowdTex = null, boardTex = null, winTex = null;
+function triUV(geo, size) {          // box-projected UVs for untextured Blender boxes
+  const p = geo.attributes.position, nr = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { const ax = Math.abs(nr.getX(i)), ay = Math.abs(nr.getY(i)), az = Math.abs(nr.getZ(i));
+    const [u, v] = ay > 0.5 ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)]; uv[i * 2] = u / size; uv[i * 2 + 1] = v / size; }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+function dressEnv(m, geo) {
+  const n = m.name || '';
+  if (n === 'Crowd') {
+    crowdTex = crowdTex || canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#10172a'; g.fillRect(0, 0, w, h);
+      const cols = ['#f4f6f8', '#c8102e', '#2f5bd3', '#f2c14e', '#d9a07a', '#8a5a3c', '#1b2a52', '#e8e8e8'];
+      for (let y = 6; y < h; y += 16) for (let x = 3 + (y / 16 % 2) * 4; x < w; x += 8) { g.fillStyle = cols[(Math.random() * cols.length) | 0]; g.globalAlpha = 0.55 + Math.random() * 0.45; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = '#ffffff'; for (let i = 0; i < 160; i++) g.fillRect(Math.random() * w, Math.random() * h, 2, 2);   // phone lights
+    }, true);
+    triUV(geo, 6);
+    return new THREE.MeshStandardMaterial({ map: crowdTex, emissiveMap: crowdTex, emissive: '#ffffff', emissiveIntensity: 0.45, roughness: 0.9 });
+  }
+  if (/^(CityGlow|CityGlowCool|GlassLit|GlassCool)$/.test(n)) {        // lit windows, not glowing walls
+    winTex = winTex || canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#05070c'; g.fillRect(0, 0, w, h);
+      for (let y = 4; y < h; y += 16) for (let x = 3; x < w; x += 10) { const r = Math.random(); if (r < 0.35) continue; g.fillStyle = r > 0.9 ? '#ffffff' : r > 0.6 ? '#ffd9a8' : '#8f9fbf'; g.globalAlpha = 0.35 + Math.random() * 0.65; g.fillRect(x, y, 6, 9); } }, true);
+    const city = /City/.test(n); triUV(geo, city ? 14 : 6);
+    return new THREE.MeshStandardMaterial({ color: '#0b0e16', roughness: 0.3, metalness: 0.4, map: null, emissiveMap: winTex, emissive: m.emissive, emissiveIntensity: city ? 1.5 : 1.2 });
+  }
+  if (n === 'Banner') { const t = (bannerTex = bannerTex || makeBannerTex()).clone(); t.flipY = false; t.needsUpdate = true; t.repeat.set(0.22, 1);   // glTF UVs expect flipY = false
+    return new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: '#ffffff', emissiveIntensity: 0.8, roughness: 0.6, side: THREE.DoubleSide }); }
+  if (n === 'BoardLED') {
+    boardTex = boardTex || canvasTex(1024, 128, (g, w, h) => { g.fillStyle = '#07080c'; g.fillRect(0, 0, w, h);
+      for (const x0 of [0, w - 96]) for (let i = 0; i < 6; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#f4f6f8' : '#07080c'; g.fillRect(x0 + i * 16, j * 16, 16, 16); }
+      g.font = FONT.replace('104px', '84px'); g.textAlign = 'center'; g.fillStyle = '#f4f6f8'; g.fillText('CJ', w / 2 - 250, 94); g.fillStyle = '#c8102e'; g.fillText('·', w / 2 - 175, 94); g.fillStyle = '#f4f6f8'; g.fillText('IBAYA RACING', w / 2 + 70, 94); });
+    boardTex.flipY = false; boardTex.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: boardTex, emissiveMap: boardTex, emissive: '#ffffff', emissiveIntensity: 1.3, roughness: 0.5, side: THREE.DoubleSide });
+  }
+  if (n === 'Fence') { m.transparent = true; m.opacity = 0.22; m.depthWrite = false; m.side = THREE.DoubleSide; return m; }
+  if (n === 'PalmLeaf' || n === 'Sail') m.side = THREE.DoubleSide;
+  m.envMapIntensity = 0.5; return m;
+}
+function onEnv(gltf) {
+  const groups = new Map(); gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o => { if (!o.isMesh) return;
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a);
+    const key = (o.material.name || '') + '|' + Object.keys(g.attributes).sort().join(',');
+    if (!groups.has(key)) groups.set(key, { m: o.material, list: [] }); groups.get(key).list.push(g); });
+  const env = new THREE.Group(); env.name = 'NightCircuit';
+  for (const { m, list } of groups.values()) {
+    const L2 = list.some(g => !g.index) ? list.map(g => g.index ? g.toNonIndexed() : g) : list;
+    const geo = mergeGeometries(L2, false); if (!geo) continue;
+    const mesh = new THREE.Mesh(geo, dressEnv(m, geo)); mesh.matrixAutoUpdate = false; mesh.updateMatrix(); env.add(mesh);
+  }
+  world.add(env);
+}
 
-    // transform sequence for the top menu: car → robot → jet → flies → lands → robot → car
-    const MS=window.MorphSVGPlugin;
-    if(MS)gsap.registerPlugin(MS);
-    const SH={
-      car:'M30 236V206q2-14 22-18l98-6q28-2 46-16l36-20q14-7 34-7h52q20 1 34 11l46 28q14 8 38 10l38 8q20 4 20 18v24q-2 12-18 12H46q-16 0-16-14z',
-      bot:'M235 -140H285V-90H272V-80H355V-40H362V92H330V40H306V70H315V268H332V296H268V110H252V296H188V268H205V70H214V40H190V92H158V-40H165V-80H248V-90H235Z',
-      jet:'M430 100L190 -128L150 -112L236 72L250 100L236 128L150 312L190 328Z'};
-    const GL={car:'M206 170l32-20q12-6 28-6h50q18 2 30 11l38 25H214z',bot:'M218 -58H302V-4H218Z',jet:'M318 100q24-18 58-8q16 8 0 16q-34 10-58-8z'};
-    const morph=document.querySelector('.morph');
-    const sparks=document.getElementById('mSparks');
-    for(let i=0;i<14;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',-4);r.setAttribute('y',-4);r.setAttribute('width',8);r.setAttribute('height',8);r.setAttribute('fill',i%2?'#ffd27a':'#fff');r.setAttribute('opacity',0);r.setAttribute('transform','translate(260,120)');sparks.appendChild(r)}
-    let seq=null,jumped=true,pending=0;
-    const jump=()=>{if(jumped)return;jumped=true;lockY=pending;lenis?lenis.scrollTo(pending,{immediate:true,force:true}):window.scrollTo(0,pending)};
-    const finish=()=>{jump();root.classList.remove('morphing');gsap.set(morph,{autoAlpha:0});seq=null};
-    const skip=()=>{if(seq){seq.kill();finish()}};
-    morph.addEventListener('click',skip);
-    addEventListener('keydown',e=>{if(e.key==='Escape')skip()});
-    const transformTo=y=>{
-      if(seq){pending=y;return}
-      pending=y;jumped=false;root.classList.add('morphing');
-      const vw=innerWidth,vh=innerHeight,W1='#mW1',W2='#mW2',B='#mBody',G='#mGlass';
-      gsap.set(B,{morphSVG:SH.car});gsap.set(G,{morphSVG:GL.car});
-      gsap.set(W1,{x:128,y:254,scale:1});gsap.set(W2,{x:398,y:254,scale:1});
-      gsap.set('.mech',{x:-vw*.8,y:0,rotation:0,scaleY:1,transformOrigin:'50% 90%'});
-      gsap.set(['#mEyes','#mFlame','.speed','#mDust'],{opacity:0});gsap.set('#mCar',{opacity:1});
-      const toBot=(at,d)=>{seq.to(B,{morphSVG:SH.bot,duration:d,ease:'back.inOut(1.4)'},at).to(G,{morphSVG:GL.bot,duration:d,ease:'back.inOut(1.4)'},at)
-        .to(W1,{x:226,y:196,scale:.5,duration:d},at).to(W2,{x:294,y:196,scale:.5,duration:d},at).to('#mEyes',{opacity:1,duration:.15},'<+='+(d-.1))};
-      seq=gsap.timeline({defaults:{ease:'power2.inOut'},onComplete:finish});
-      seq.to(morph,{autoAlpha:1,duration:.25},0)
-        .to('.mech',{x:0,duration:.6,ease:'power3.out'},0)
-        .to('.mech',{x:'+=6',duration:.05,repeat:5,yoyo:true,ease:'none'},.6)
-        .addLabel('bot',.92)
-        .to('#mCar',{opacity:0,duration:.2},'bot')
-        .fromTo('#mSparks rect',{opacity:1,x:260,y:120,scale:.4},{opacity:0,scale:1.2,x:i=>260+Math.cos(i*.45)*(150+i*8),y:i=>120+Math.sin(i*.45)*(150+i*6),duration:.6,stagger:.012,ease:'power2.out'},'bot');
-      toBot('bot',.7);
-      seq.to('.mech',{scaleY:.88,duration:.16,yoyo:true,repeat:1},'bot+=.8')
-        .addLabel('jet','bot+=1.15')
-        .to('#mEyes',{opacity:0,duration:.12},'jet')
-        .to(B,{morphSVG:SH.jet,duration:.6},'jet').to(G,{morphSVG:GL.jet,duration:.6},'jet')
-        .to([W1,W2],{x:250,y:100,scale:0,duration:.45},'jet')
-        .to('.mech',{y:-vh*.3,rotation:-8,duration:.7,ease:'power2.in'},'jet')
-        .to('#mFlame',{opacity:1,duration:.2},'jet+=.45')
-        .addLabel('fly','jet+=.7')
-        .to('.speed',{opacity:1,duration:.2},'fly')
-        .to('.mech',{x:vw*.95,y:-vh*.55,rotation:-14,duration:.6,ease:'power2.in'},'fly')
-        .add(jump,'fly+=.6')
-        .set('.mech',{x:-vw*.95,y:-vh*.6,rotation:12},'fly+=.62')
-        .to('.mech',{x:0,y:-vh*.2,rotation:4,duration:.85,ease:'power2.out'},'fly+=.62')
-        .to('.speed',{opacity:0,duration:.3},'fly+=1.15')
-        .addLabel('land','fly+=1.47')
-        .to('.mech',{y:0,rotation:0,duration:.45,ease:'power2.in'},'land')
-        .to('#mFlame',{opacity:0,duration:.2},'land+=.3')
-        .fromTo('#mDust',{opacity:.7,scale:.3,transformOrigin:'50% 50%'},{opacity:0,scale:1.4,duration:.6},'land+=.42');
-      toBot('land+=.45',.55);
-      seq.addLabel('car2','land+=1.3')
-        .to('#mEyes',{opacity:0,duration:.12},'car2')
-        .to(B,{morphSVG:SH.car,duration:.6,ease:'back.inOut(1.2)'},'car2').to(G,{morphSVG:GL.car,duration:.6,ease:'back.inOut(1.2)'},'car2')
-        .to(W1,{x:128,y:254,scale:1,duration:.6},'car2').to(W2,{x:398,y:254,scale:1,duration:.6},'car2')
-        .to('#mCar',{opacity:1,duration:.2},'car2+=.45')
-        .to('.mech',{x:vw*.95,duration:.6,ease:'power3.in'},'car2+=.8')
-        .to(morph,{autoAlpha:0,duration:.3},'car2+=1.1');
-    };
+// ---- cars ----
+let hero = null, rival = null, spins = [], rivalSpins = []; const parts = {};
+const NOSE = new THREE.Vector3(0, 0.22, 2.97);
+function onModel(gltf) {
+  hero = gltf.scene; scene.add(hero);
+  hero.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  GROUPS.forEach((list, gi) => list.forEach(([name, off], j) => { const obj = hero.getObjectByName(name); if (!obj) return;
+    parts[name] = { obj, gi, idx: gi * 3 + j, pos: obj.position.clone(), quat: obj.quaternion.clone(), scl: obj.scale.clone(), off: new THREE.Vector3(...off) }; }));
+  spins = ['FrontWheel_L', 'FrontWheel_R', 'RearWheel_L', 'RearWheel_R'].map(n => hero.getObjectByName(n + '_Spin')).filter(Boolean);
+  rival = hero.clone(true);
+  const silver = new THREE.MeshPhysicalMaterial({ color: '#c9ccd1', metalness: 0.85, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.15 });
+  const darkM = new THREE.MeshStandardMaterial({ color: '#202226', roughness: 0.45, metalness: 0.3 });
+  rival.traverse(o => { if (!o.isMesh) return; const n = (o.material && o.material.name) || ''; if (/Navy|Accent|White|Caliper/.test(n)) o.material = /Accent/.test(n) ? darkM : silver; });
+  scene.add(rival);
+  rivalSpins = ['FrontWheel_L', 'FrontWheel_R', 'RearWheel_L', 'RearWheel_R'].map(n => rival.getObjectByName(n + '_Spin')).filter(Boolean);
+  modelOk = true; maybeReady();
+}
+let modelOk = false, raceOk = false, ready = false;
+function maybeReady() {
+  if (!modelOk || !raceOk || ready) return;
+  ready = true; buildTrack(); buildPit(); statusEl.textContent = '';
+  setupScroll();
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+}
+function hermite(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1]; const L = keys[keys.length - 1]; if (t >= L[0]) return L[1] + (t - L[0]) * L[2];
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, s0, v0] = keys[i], [t1, s1, v1] = keys[i + 1]; if (t <= t1) { const h = t1 - t0, u = (t - t0) / h; return (2*u**3 - 3*u**2 + 1) * s0 + (u**3 - 2*u**2 + u) * h * v0 + (-2*u**3 + 3*u**2) * s1 + (u**3 - u**2) * h * v1; } }
+}
+function eased(keys, t) { if (t <= keys[0][0]) return keys[0][1]; for (let i = 0; i < keys.length - 1; i++) { const [t0, a] = keys[i], [t1, b] = keys[i + 1]; if (t <= t1) { const u = (t - t0) / (t1 - t0); return a + (b - a) * u * u * (3 - 2 * u); } } return keys[keys.length - 1][1]; }
+function carState(who, t) {
+  const sAt = tt => hermite(RD.me.s, tt) + (who === 'me' ? 0 : eased(RD.rival.gap, tt));
+  const dAt = tt => eased(who === 'me' ? RD.me.d : RD.rival.d, tt);
+  const s = sAt(t), d = dAt(t), s2 = sAt(t + 0.05), d2 = dAt(t + 0.05), c = centre(s);
+  let yaw = Math.atan2(-c.nz, c.nx); if (s2 - s > 0.05) yaw -= Math.atan((d2 - d) / (s2 - s)) * 0.8;
+  return { x: c.x + c.nx * d, z: c.z + c.nz * d, yaw, s, v: (s2 - s) / 0.05 };
+}
+function poseCar(obj, st, sp) { obj.position.set(st.x, 0, st.z); obj.rotation.set(0, st.yaw, 0); sp.forEach(w => w.rotation.x = -st.s / 0.36); }
+function camPoint(name, portrait) {
+  const c = RD.cams[name]; let x, z, nx, nz;
+  if (name === 'corner') { const R = RD.track.radius, L = RD.track.straight, th = c.theta; x = -R + R * Math.cos(th); z = L + R * Math.sin(th); nx = Math.cos(th); nz = Math.sin(th); }
+  else { const p = centre(c.s); x = p.x; z = p.z; nx = p.nx; nz = p.nz; }
+  const d = c.d - (portrait && name === 'corner' ? 6 : 0);
+  return new THREE.Vector3(x + nx * d, c.h + (portrait && name === 'corner' ? 0.6 : 0), z + nz * d);
+}
 
-    // ===== easter eggs (12) =====
-    const egg=document.querySelector('.egg'),fx=document.querySelector('.fx'),toastEl=document.querySelector('.toast');
-    const EGGS={para:'Para po!',turbo:'Turbo mode',vroom:'Rev the engine',transform:'Transform on demand',night:'Night drive',ulan:'Ulan!',name:'Scrambled name',dev:'Developer mode',end:'End of the road',flag:'Checkered flag',sudo:'sudo',hire:'hire()'};
-    const TOTAL=Object.keys(EGGS).length;
-    let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem('cj-eggs')||'[]'))}catch(e){}
-    let toastTl=null;
-    const toast=(msg,sub)=>{toastEl.textContent=msg;if(sub){const sm=document.createElement('small');sm.textContent=sub;toastEl.appendChild(sm)}
-      if(toastTl)toastTl.kill();toastTl=gsap.timeline().set(toastEl,{autoAlpha:1}).fromTo(toastEl,{y:-16,opacity:0},{y:0,opacity:1,duration:.3,ease:'back.out(2)'}).to(toastEl,{opacity:0,y:-10,duration:.3,delay:2.6}).set(toastEl,{autoAlpha:0})};
-    const discover=(id,msg)=>{const isNew=!found.has(id);found.add(id);try{localStorage.setItem('cj-eggs',JSON.stringify([...found]))}catch(e){}
-      toast(msg,isNew?`Easter egg ${found.size}/${TOTAL} found: ${EGGS[id]}`:`Found again: ${EGGS[id]} · ${found.size}/${TOTAL}`)};
-    const tone=(type,f0,f1,dur,vol)=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A(),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f1,ac.currentTime+dur*.6);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+.03);g.gain.linearRampToValueAtTime(0,ac.currentTime+dur);o.start();o.stop(ac.currentTime+dur+.05);setTimeout(()=>ac.close(),(dur+.5)*1000)}catch(e){}};
-    const honk=()=>{tone('square',392,392,.22,.07);setTimeout(()=>tone('square',392,392,.22,.07),280)};
-    const confetti=(n=46)=>{const cols=['#d7263d','#ffc93c','#0a6e66','#1E3A5F','#fff'];
-      for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];fx.appendChild(c);
-        gsap.to(c,{y:innerHeight+40,x:(Math.random()-.5)*160,rotation:Math.random()*720-360,duration:1.6+Math.random()*1.2,delay:Math.random()*.4,ease:'power1.in',onComplete:()=>c.remove()})}};
-    const cars='.hero .jeep,.ride-jeep,.arrive .jeep';
-    const tapCounter=(n,ms,fn)=>{let t=[];return()=>{const now=performance.now();t=t.filter(x=>now-x<ms);t.push(now);if(t.length>=n){t=[];fn()}}};
+// ---- camera state ----
+const cam = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 40, roll: 0, ox: 0, oy: 0 };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// one composed angle per project, each framed on the parts that just arrived (car-relative; the car's nose points +z, its right side is -x)
+const CHAPTER_CAMS = [
+  { p: [-5.2, 2.3, 5.4],  l: [0.1, 0.4, 0.9],   fov: 36 },   // P1  bare chassis, front three-quarter
+  { p: [-2.4, 0.85, 6.6], l: [0.0, 0.35, 2.7],  fov: 38 },   // P2  low at the nose: the front wing waiting ahead
+  { p: [-6.2, 1.15, 2.4], l: [0.0, 0.42, 1.3],  fov: 40 },   // P3  side-front: front wheels off their axles
+  { p: [-3.9, 4.25, 3.3], l: [0.0, 0.75, -0.3], fov: 42 },   // P4  high: sidepods beside, engine cover hovering
+  { p: [-4.8, 1.9, -5.4], l: [0.1, 0.5, -1.4],  fov: 38 },   // P5  rear three-quarter: rear wheels and the waiting wing
+];
+const FIN_CAMS = { assemble: { p: [-6.6, 3.3, 1.2], l: [0, 0.5, 0.1], fov: 40 }, hero: { p: [-6.3, 2.2, 6.3], l: [0.1, 0.45, 0.4], fov: 36 } };
+function shot(c) {
+  const portrait = innerHeight > innerWidth, narrow = !desktop(), k = narrow ? 1.22 : 1;   // stay inside the garage walls; widen the lens instead
+  const l = V(c.l[0], c.l[1], c.l[2]), p = V(c.p[0], c.p[1], c.p[2]);
+  p.sub(l).multiplyScalar(k).add(l); p.y = Math.min(p.y, 4.3);   // never above the garage ceiling
+  return { pos: p.add(V(GO.x, 0, GO.z)), look: l.add(V(GO.x, 0, GO.z)), fov: narrow ? c.fov + (portrait ? 26 : 8) : c.fov, roll: 0, ox: narrow ? 0 : -0.17, oy: narrow ? 0.27 : 0 };
+}
+const setCam = c => { cam.pos.copy(c.pos); cam.look.copy(c.look); cam.fov = c.fov; cam.roll = c.roll; cam.ox = c.ox; cam.oy = c.oy; };
+const camTween = { u: 1, from: null, to: null };
+function camTo(c, dur = 1.1) {
+  if (reduce) { setCam(c); camTween.to = null; return; }
+  camTween.from = { pos: cam.pos.clone(), look: cam.look.clone(), fov: cam.fov, ox: cam.ox, oy: cam.oy }; camTween.to = c; camTween.u = 0;
+  gsap.to(camTween, { u: 1, duration: dur, ease: glideEase, overwrite: true });
+}
+function camTick() {
+  const { from, to, u } = camTween; if (!to) return;
+  cam.pos.lerpVectors(from.pos, to.pos, u); cam.look.lerpVectors(from.look, to.look, u); cam.fov = lerp(from.fov, to.fov, u); cam.ox = lerp(from.ox, to.ox, u); cam.oy = lerp(from.oy, to.oy, u); cam.roll = 0;
+}
 
-    // 1. para: type "para" or tap the car 5x → jeepney
-    let eggOn=false;
-    const jeepneyTime=()=>{
-      if(eggOn||root.classList.contains('morphing'))return;
-      eggOn=true;honk();discover('para','Beep beep! Salamat po!');
-      const jp=egg.querySelector('.jp'),w=jp.getBoundingClientRect().width||400,vw=innerWidth;
-      gsap.timeline({onComplete:()=>{eggOn=false;gsap.set(egg,{autoAlpha:0})}})
-        .set(egg,{autoAlpha:1}).set('.egg .bubble',{opacity:0,y:10})
-        .fromTo(jp,{x:-w-20},{x:(vw-w)/2,duration:1.1,ease:'power3.out'})
-        .to(jp,{rotation:-2,transformOrigin:'80% 100%',duration:.12,yoyo:true,repeat:1})
-        .to('.egg .bubble',{opacity:1,y:0,duration:.25,ease:'back.out(2)'},'-=.1')
-        .add(()=>confetti(),'<')
-        .to(cars,{y:-14,duration:.15,yoyo:true,repeat:3,ease:'power1.out'},'<')
-        .to({},{duration:1.4})
-        .to('.egg .bubble',{opacity:0,duration:.2})
-        .add(honk)
-        .to(jp,{x:vw+40,duration:1,ease:'power3.in'});
-    };
-    // 2. turbo: Konami code, or tap the hero road 3x
-    const turbo=()=>{const on=root.classList.toggle('turbo');tone('sawtooth',90,on?520:120,.9,.05);discover('turbo',on?'TURBO MODE ON. Glides are faster now.':'Turbo mode off.')};
-    // 3. vroom: type "vroom", or double-tap the car
-    const vroom=()=>{tone('sawtooth',55,240,1.3,.06);gsap.fromTo(cars,{x:0},{x:3,duration:.04,repeat:25,yoyo:true,ease:'none',clearProps:'x'});discover('vroom','VROOOM!')};
-    // 4. transform on demand: type "transform", or long-press the car
-    const transformHere=()=>{if(!MS)return;discover('transform','Car, robot, jet, car. Just another school day.');setTimeout(()=>transformTo(Math.round(scrollY)),700)};
-    // 5. night: type "night", or tap the sun 3x
-    const night=()=>{const on=root.classList.toggle('night');discover('night',on?'Night drive. Drive safe!':'Good morning!')};
-    // 6. ulan: type "ulan", or tap the skyline 3x
-    const ulan=()=>{discover('ulan','Ulan! Ingat sa daan.');for(let i=0;i<90;i++){const d=document.createElement('i');d.className='drop';d.style.left=Math.random()*104-2+'%';fx.appendChild(d);
-      gsap.to(d,{y:innerHeight+60,x:-40,duration:.55+Math.random()*.35,delay:Math.random()*4.5,ease:'none',repeat:1,onComplete:()=>d.remove()})}};
-    // 7. scrambled name: tap your name
-    const nameEl=document.querySelector('.hero .name');
-    const scramble=()=>{
-      if(!nameEl.querySelector('.ch'))nameEl.querySelectorAll('span').forEach(line=>{const t=line.textContent;line.textContent='';[...t].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.style.display='inline-block';sp.style.whiteSpace='pre';sp.textContent=c;line.appendChild(sp)})});
-      gsap.fromTo(nameEl.querySelectorAll('.ch'),{x:()=>gsap.utils.random(-260,260),y:()=>gsap.utils.random(-200,200),rotation:()=>gsap.utils.random(-180,180),opacity:0},{x:0,y:0,rotation:0,opacity:1,duration:1,stagger:.02,ease:'back.out(1.6)'});
-      discover('name','Name scrambled and rebuilt. Just like debugging.')};
-    // 8. dev mode: tap the CJ Ibaya logo 7x
-    const devmode=()=>{const on=root.classList.toggle('devmode');discover('dev',on?'Developer mode ON. Every box is showing.':'Developer mode off.')};
-    // 9. end of the road: keep scrolling past the bottom (3x)
-    let endHits=0;
-    const endOfRoad=()=>{gsap.timeline().to('.arrive .jeep',{scaleX:-1,duration:.35}).to('.arrive .jeep',{x:'-=60',duration:.5}).to('.arrive .jeep',{scaleX:1,x:0,duration:.5,delay:.4});discover('end','End of the road! Balik tayo? Press Home or tap Back to top.')};
-    // 10. checkered flag: tap any checkered flag 3x
-    const t0=performance.now();
-    const flag=()=>{const ms=performance.now()-t0,m=Math.floor(ms/60000),sec=((ms%60000)/1000).toFixed(2).padStart(5,'0');confetti(70);discover('flag',`Checkered flag! Lap time ${m}:${sec}`)};
-    // 11. sudo: type "sudo"
-    const sudo=()=>{discover('sudo','Permission granted. Now hire me →');setTimeout(()=>{const y=document.getElementById('last-stop').getBoundingClientRect().top+scrollY;glideTo(y)},1400)};
-    // 12. hire(): call it from the browser console
-    window.hire=()=>{confetti(80);discover('hire',"Let's talk: ibayacj@gmail.com");setTimeout(()=>glideTo(document.getElementById('last-stop').getBoundingClientRect().top+scrollY),900);return 'See you at the last stop.'};
+// ---- parts ----
+const tq = new THREE.Quaternion(), te = new THREE.Euler();
+function poseParts(all) {
+  for (const p of Object.values(parts)) {
+    const v = all ? 1 : G.v[p.gi], a = all ? 1 : G.asm, gap = (1 - a) * (1 + 3.2 * (1 - v));
+    p.obj.visible = all || v > 0.002 || a > 0.002;
+    p.obj.position.copy(p.pos).addScaledVector(p.off, gap); p.obj.scale.copy(p.scl); p.obj.quaternion.copy(p.quat);
+    const tilt = (1 - a) * v; if (tilt > 0 && !/Wheel/.test(p.obj.name)) p.obj.quaternion.multiply(tq.setFromEuler(te.set(Math.sin(p.idx * 1.7) * 0.08 * tilt, 0, Math.cos(p.idx * 2.3) * 0.06 * tilt)));
+  }
+}
+let mode = '';
+function setMode(m) {
+  if (mode === m) return; mode = m;
+  const inside = m === 'garage';
+  scene.environment = inside ? ENV_GARAGE : ENV_NIGHT; scene.background = inside ? charcoal : sky; skyDome.visible = !inside;
+  scene.fog = inside ? new THREE.Fog(charcoal, 16, 46) : new THREE.Fog(sky, 150, 820);
+  hemi.intensity = inside ? 0.25 : 0.55; sun.visible = !inside; fill.visible = !inside; if (rival) rival.visible = !inside;
+  renderer.toneMappingExposure = inside ? 1.4 : 0.95;
+}
 
-    // triggers: keyboard words + Konami
-    let typed='',kseq=[];
-    const KONAMI=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-    const WORDS={para:jeepneyTime,vroom,transform:transformHere,night,ulan,sudo};
-    addEventListener('keydown',e=>{
-      if(e.target.closest&&e.target.closest('input,textarea'))return;
-      kseq.push(e.key.length===1?e.key.toLowerCase():e.key);kseq=kseq.slice(-10);
-      if(kseq.join()===KONAMI.join()){kseq=[];turbo();return}
-      if(e.key.length!==1)return;
-      typed=(typed+e.key.toLowerCase()).slice(-12);
-      for(const w in WORDS)if(typed.endsWith(w)){typed='';WORDS[w]();break}
-    });
-    // triggers: taps
-    const carTap=tapCounter(5,2000,jeepneyTime);
-    let lastTap=0,pressT=null,pressed=false;
-    document.querySelectorAll(cars).forEach(c=>{
-      c.style.pointerEvents='none';const u=c.querySelector('use');if(u){u.style.pointerEvents='visiblePainted';u.style.cursor='pointer'}
-      c.addEventListener('pointerdown',()=>{pressed=false;clearTimeout(pressT);pressT=setTimeout(()=>{pressed=true;transformHere()},650)});
-      ['pointerup','pointerleave','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>clearTimeout(pressT)));
-      c.addEventListener('contextmenu',e=>e.preventDefault());
-      c.addEventListener('click',()=>{if(pressed){pressed=false;return}const n=performance.now();if(n-lastTap<280)vroom();lastTap=n;carTap()});
-    });
-    document.getElementById('sun').addEventListener('click',tapCounter(3,1500,night));
-    const skyTap=tapCounter(3,1500,ulan);
-    document.querySelectorAll('.hero .far,.hero .near').forEach(g=>g.addEventListener('click',skyTap));
-    document.querySelector('.hero .street').addEventListener('click',tapCounter(3,1500,turbo));
-    nameEl.addEventListener('click',scramble);
-    const brandTap=tapCounter(7,3000,devmode);
-    document.querySelector('.brand').addEventListener('click',brandTap);
-    const flagTap=tapCounter(3,1500,flag);
-    document.querySelectorAll('.post,.arrive .term').forEach(f=>{f.style.pointerEvents='auto';f.addEventListener('click',flagTap)});
-    console.log('%cPsst… 12 easter eggs are hidden on this page. Try typing "para", or call hire() right here.','font:600 14px sans-serif;color:#d7263d');
+// ---- the race film at story time T (deterministic) ----
+const hud = $('hud'), plate = $('plate'), tmpV = new THREE.Vector3(), tmpW = new THREE.Vector3();
+const lrow = [...$('lrow').children], banner = { out: $('b-out'), p1: $('b-p1'), box: $('b-box') };
+function film(T) {
+  if (!hero) return;
+  const portrait = innerHeight > innerWidth, t = simT(T);
+  const garageT = T >= S.strip[0];
+  setMode(garageT ? 'garage' : 'night');
+  // HTML graphics
+  const lb = smooth(T, 0.05, 0.4) * (1 - smooth(T, S.park - 0.4, S.park + 0.2));
+  document.body.style.setProperty('--lb', (lb * (portrait ? 6 : 9)).toFixed(2) + 'vh');
+  hud.style.setProperty('--hud', (smooth(T, S.grid, S.grid + 0.2) * (1 - smooth(T, S.park - 0.3, S.park))).toFixed(3));
+  const lit = T >= S.grid && T < S.launch ? LIGHTS.filter(x => T >= x).length : 0;
+  lrow.forEach((b, i) => b.classList.toggle('on', i < lit)); $('lrow').style.opacity = T < S.launch + 0.6 ? 1 : 0;
+  const lead = t >= 8.0; $('pos').textContent = lead ? 'P1' : 'P2'; $('pos').style.background = lead ? '#d3122f' : '#fff'; $('pos').style.color = lead ? '#fff' : '#0a0c12';
+  banner.out.style.opacity = (smooth(T, S.launch, S.launch + 0.1) * (1 - smooth(T, S.launch + 0.9, S.launch + 1.2))).toFixed(3);
+  const leadT = 9.1; banner.p1.style.opacity = (smooth(T, leadT, leadT + 0.15) * (1 - smooth(T, 10.4, 10.8))).toFixed(3);
+  banner.box.style.opacity = (smooth(T, S.pit, S.pit + 0.15) * (1 - smooth(T, S.pit + 1.6, S.pit + 2.0))).toFixed(3);
+  let rv = 100;
 
-    // chips jump into the horizontal ride
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-      const el=document.getElementById(a.hash.slice(1));
-      if(!el)return;
-      e.preventDefault();
-      let y;
-      if(ride&&el.classList.contains('panel')){
-        const s=ride.scrollTrigger,d=track.scrollWidth-VW;
-        y=s.start+Math.min(1,el.offsetLeft/d)*(s.end-s.start)+2;
-      }else{
-        y=el.id==='top'?0:el.getBoundingClientRect().top+scrollY;
-      }
-      if(MS&&a.closest('.chips'))transformTo(y);else glideTo(y);
-      mark(el.id);
-    }));
+  if (T < S.pit) {
+    // ---- on track ----
+    const me = carState('me', t), rv2 = carState('rival', t);
+    poseCar(hero, me, spins); poseCar(rival, rv2, rivalSpins); poseParts(true); hero.updateMatrixWorld(true); rival.updateMatrixWorld(true);
+    sun.position.set(me.x + 18, 30, me.z - 12); sun.target.position.set(me.x, 0, me.z);
+    $('speed').style.opacity = T >= S.launch && T < S.corner ? 1 : 0; $('speed').firstChild.textContent = Math.round(me.v * 3.6 * 1.05);
+    const shake = (amt, f = 53) => V(Math.sin(T * f) * amt, Math.cos(T * f * 1.3) * amt, 0);
+    if (T < S.a) {            // A: low on the white grid stripe, pushing toward the lights
+      const u = T / S.a;
+      setCam({ pos: V(0.25, 0.2 + 0.03 * u, 0.6 + 1.9 * u), look: V(-0.05, 1.6, 26), fov: portrait ? 58 : 38, roll: 0, ox: 0, oy: 0 });
+    } else if (T < S.b) {     // B: the carbon wing's leading edge on the same diagonal
+      const u = (T - S.a) / (S.b - S.a);
+      setCam({ pos: V(-0.55 + 0.2 * u, 0.24, 3.65), look: V(-1.55, 0.13, 2.75), fov: portrait ? 50 : 32, roll: 0.42, ox: 0, oy: 0 });
+    } else if (T < S.c) {     // C: tyre close-up, a slow push into the rubber
+      const u = (T - S.b) / (S.c - S.b);
+      const w = hero.localToWorld(tmpW.set(-0.85, 0.36, 1.8));     // front-left wheel (car's left)
+      setCam({ pos: V(w.x + 1.25 - 0.2 * u, 0.42, w.z - 0.9 + 0.15 * u), look: w.clone(), fov: portrait ? 46 : 30, roll: 0, ox: 0, oy: 0 });
+    } else if (T < S.grid) {  // D: the red nose crosses the lens and reveals the name
+      const u = (T - S.c) / (S.grid - S.c);
+      const x = lerp(-0.2, -3.5, smooth(u, 0.0, 0.8));
+      setCam({ pos: V(x, 0.42, 3.95), look: V(x - 0.15, 0.25, 2.4), fov: portrait ? 62 : 44, roll: 0, ox: 0, oy: 0 });
+    } else if (T < S.chase) { // onboard beside the cockpit: lights, launch, the rival's rear wheel coming back to us
+      const sp = T > S.launch ? 0.004 + 0.006 * smooth(T, S.launch, S.launch + 0.5) : 0;
+      cam.pos.copy(hero.localToWorld(tmpV.set(0.62, 0.95, -0.35))).add(shake(sp, 61));
+      cam.look.copy(hero.localToWorld(tmpV.set(1.15, 0.72, 14)));
+      cam.fov = (portrait ? 64 : 46) + 8 * smooth(T, S.launch, S.launch + 0.6) - 3 * smooth(T, S.launch + 0.6, S.chase); cam.roll = 0; cam.ox = cam.oy = 0;
+    } else if (T < S.corner) { // tracking shot: low beside both cars at full speed, side by side into the braking zone
+      const mid = V((me.x + rv2.x) / 2, 0, (me.z + rv2.z) / 2);
+      cam.pos.set(me.x - 5.4, 0.5, me.z + 5.5 - (T - S.chase) * 2.2).add(shake(0.012, 47)); cam.look.set(mid.x + 0.4, 0.45, mid.z - 0.5);   // ahead and low: both cars rush at the lens
+      cam.fov = portrait ? 66 : 50; cam.roll = -0.03; cam.ox = cam.oy = 0;
+    } else if (T < S.exit) {   // the apex camera; slow motion through the lead change
+      const p = camPoint('corner', portrait); cam.pos.copy(p);
+      cam.look.set((me.x + rv2.x) / 2, 0.35, (me.z + rv2.z) / 2);
+      const push = smooth(T, S.slow[0], S.slow[1]); cam.fov = (portrait ? 50 : 32) - push * (portrait ? 6 : 5); cam.roll = 0; cam.ox = cam.oy = 0;
+    } else {                   // corner exit: the navy sidepod sweeps past the lens, then a crane rises with the leader into the fireworks
+      const p = camPoint('exit', portrait), u = smooth(T, 10.5, S.pit + 0.05);
+      cam.pos.set(p.x + 4 * u, p.y + 8.5 * u, p.z - 3 * u);
+      cam.look.lerpVectors(tmpW.set(p.x + 3.5, 0.55, p.z + 6), tmpV.set(me.x - 34, 4 + 3 * u, me.z + 3), u);
+      cam.fov = (portrait ? 60 : 42) + 6 * u; cam.roll = 0; cam.ox = cam.oy = 0;
+    }
+    lights.forEach((l, i) => l.material.emissiveIntensity = (i >> 1) < lit ? 6 : 0);
+    fireworksAt(T);
+    // tyre smoke at the launch, from both cars' rear tyres
+    let si = 0;
+    for (const [car, who] of [[hero, 'me'], [rival, 'rival']]) for (let k = 0; k < 12; k++) for (const side of [-1, 1]) {
+      const s = smoke[si++]; const age = k * 0.07, tt = t - age, since = tt - RD.lightsOut;
+      if (since < 0 || since > 0.9 || t > 6.2) { s.visible = false; continue; }
+      const st = carState(who, tt); tmpV.set(side * 0.8, 0.25, -1.9).applyAxisAngle(V(0, 1, 0), st.yaw).add(V(st.x, 0, st.z));
+      s.visible = true; s.position.copy(tmpV).add(V(hash(si) - 0.5, age * 1.2, hash(si + 9) - 0.5));
+      const sc = 0.8 + age * 4.5; s.scale.set(sc, sc, 1); s.material.opacity = 0.55 * (1 - since / 0.9) * (1 - age / 0.9);
+    }
+    // sparks from my floor under braking at Turn 1
+    for (let k = 0; k < sparks.length; k++) {
+      const s = sparks[k], age = (k % 20) * 0.018, tt = t - age;
+      if (tt < 7.25 || tt > 8.15) { s.visible = false; continue; }
+      const st = carState('me', tt); tmpV.set((hash(k) - 0.5) * 0.9, 0.05 + hash(k + 3) * 0.12, -1.6 - age * 3).applyAxisAngle(V(0, 1, 0), st.yaw).add(V(st.x, 0, st.z));
+      s.visible = true; s.position.copy(tmpV); const sc = 0.12 + hash(k + 7) * 0.12; s.scale.set(sc, sc, 1); s.material.opacity = 1 - age / 0.36;
+    }
+    // broadcast nameplate, revealed by the nose
+    if (T >= S.c && T < S.grid + 0.8) {
+      camera.position.copy(cam.pos); camera.up.set(0, 1, 0); camera.lookAt(cam.look); camera.fov = cam.fov; camera.aspect = innerWidth / innerHeight; camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      const n = hero.localToWorld(tmpV.copy(NOSE)).project(camera);
+      rv = T > S.c + 0.42 ? 0 : clamp01((n.x + 1) / 2) * 100; if (n.z > 1) rv = 100;
+    }
+  } else {
+    smoke.forEach(s => s.visible = false); sparks.forEach(s => s.visible = false); $('speed').style.opacity = 0; fireworks.visible = false;
+    lights.forEach(l => l.material.emissiveIntensity = 0);
+    if (rival) rival.position.set(-400, 0, 0);
+    if (T < S.park) {          // pit lane: track alongside, then inside the box as the car turns in and stops on its marks
+      const u = clamp01((T - S.pit) / (S.park - S.pit)); const p = pitPath(u);
+      hero.position.set(p.x, 0, p.z); hero.rotation.set(0, p.yaw, 0); spins.forEach(w => w.rotation.x = -p.s / 0.36); poseParts(true);
+      sun.position.set(p.x + 18, 30, p.z - 12); sun.target.position.set(p.x, 0, p.z);
+      if (T < S.inside) { cam.pos.set(p.x - 1.6, 0.7, PIT.z - 3.9); cam.look.set(p.x + 2.6, 0.5, p.z); cam.fov = portrait ? 64 : 46; }
+      else { cam.pos.set(GO.x + 4.2, 1.35, GO.z + 7.4); cam.look.set(lerp(p.x, GO.x, 0.6) - 0.6, 0.55, lerp(p.z, GO.z, 0.5) - 1.2); cam.fov = portrait ? 64 : 46; }
+      cam.roll = 0; cam.ox = cam.oy = 0;
+    } else {                   // parked; then the crew strips it back to the bare chassis while the camera finds the project angle
+      hero.position.set(GO.x, 0, GO.z); hero.rotation.set(0, 0, 0); spins.forEach(w => w.rotation.x = 0);
+      const a = smooth(T, S.strip[0], S.strip[0] + 1.0), b = smooth(T, S.strip[0] + 0.8, S.strip[1]);
+      G.asm = 1 - a; G.v = [1, 1, 1, 1, 1].map(() => 1 - b); poseParts(false);
+      const inside = { pos: V(GO.x + 4.2, 1.35, GO.z + 7.4), look: V(GO.x - 0.6, 0.55, GO.z - 1.2), fov: portrait ? 64 : 46, ox: 0, oy: 0 };
+      const target = shot(CHAPTER_CAMS[0]), u = smooth(T, S.park + 0.2, S.end - 0.1);
+      cam.pos.lerpVectors(inside.pos, target.pos, u); cam.look.lerpVectors(inside.look, target.look, u); cam.fov = lerp(inside.fov, target.fov, u); cam.ox = lerp(0, target.ox, u); cam.oy = lerp(0, target.oy, u); cam.roll = 0;
+    }
+  }
+  plate.style.setProperty('--rv', rv.toFixed(1) + '%');
+  plate.style.opacity = T < S.grid + 0.55 ? 1 : 1 - smooth(T, S.grid + 0.55, S.grid + 0.8);
+}
 
-    if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
-  };
-  addEventListener('DOMContentLoaded',init);
+// ---- render + quality ----
+let post = null, slow = 0, frames = 0;
+function buildPost() {
+  if (post) { post.composer.dispose(); post = null; }
+  if (reduce || !desktop() || !renderer.capabilities.isWebGL2 || slow > 25 || POSTER) return;
+  try { const v = renderer.getDrawingBufferSize(new THREE.Vector2()); post = makePost(renderer, scene, camera, v.x, v.y, { ssaa: 1, ao: false }); post.vig.uniforms.amt.value = 0.32; } catch (e) { post = null; }
+}
+let rsT = 0;
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; clearTimeout(rsT); rsT = setTimeout(() => { buildPost(); if (phase === 'garage') camTo(shot(CHAPTER_CAMS[chapter]), 0.01); if (phase === 'finale') camTo(shot(G.asm >= 1 ? FIN_CAMS.hero : FIN_CAMS.assemble), 0.01); ScrollTrigger.refresh(); }, 150); }
+addEventListener('resize', resize); resize(); buildPost();
+let lastT = performance.now();
+function render() {
+  const now = performance.now(), dt = now - lastT; lastT = now;
+  if (post && ++frames > 40 && frames < 200 && dt > 34) { slow++; if (slow > 25) buildPost(); }
+  const W = innerWidth, H = innerHeight;
+  camera.position.copy(cam.pos); camera.up.set(0, 1, 0); camera.lookAt(cam.look); if (cam.roll) camera.rotateZ(cam.roll);
+  camera.fov = cam.fov; camera.aspect = W / H; camera.setViewOffset(W, H, cam.ox * W, cam.oy * H, W, H); camera.updateProjectionMatrix();
+  skyDome.position.copy(camera.position);
+  if (post) {
+    const closeUp = phase === 'race' && story.T >= S.a && story.T < S.c;   // depth of field on the wing and tyre close-ups only
+    post.dof.focus = Math.max(0.3, cam.pos.distanceTo(cam.look));
+    post.dof.aper = mode === 'garage' ? 12 : closeUp ? 10 : 2; post.dof.maxCoc = mode === 'garage' ? 12 : closeUp ? 14 : 4;
+    post.bloom.strength = mode === 'garage' ? 0.1 : 0.42;
+    post.composer.render();
+  } else renderer.render(scene, camera);
+}
+
+/* ---- the story: race (scroll-scrubbed), garage chapters and finale (scroll-triggered, time-driven glides) ---- */
+let phase = 'race', chapter = 0, assembled = false;
+const revealed = [false, false, false, false, false];
+function reveal(i, on) {
+  if (revealed[i] === on) return; revealed[i] = on;
+  if (on) SND.once('arrive', 0.6);
+  gsap.to(G.v, { [i]: on ? 1 : 0, duration: reduce ? 0 : 1.0, ease: glideEase, overwrite: 'auto' });
+}
+function setChapter(k) { chapter = k; if (phase === 'garage') camTo(shot(CHAPTER_CAMS[k])); $('sceneDesc').textContent = `Garage, project ${k + 1} of ${PROJECTS}.`; }
+const fin = $('cta');
+function assemble(on) {
+  if (assembled === on) return; assembled = on;
+  if (on) {
+    for (let i = 0; i < PROJECTS; i++) reveal(i, true);
+    camTo(shot(FIN_CAMS.assemble), 0.9);
+    gsap.to(fin.style, { duration: 0 });
+    const h = { y: 26 }; gsap.fromTo(h, { y: 26 }, { y: 0, duration: 0.9, ease: 'power2.out', onUpdate: () => fin.style.setProperty('--hy', h.y + 'px') });
+    gsap.to(G, { asm: 1, duration: reduce ? 0 : 2.6, ease: seatEase, overwrite: true, onComplete: () => {
+      SND.once('seat', 0.9); gsap.to(farRim, { intensity: 45, duration: 1.2 }); camTo(shot(FIN_CAMS.hero), 1.4);
+      const l = { o: 0, y: 10 }; gsap.to(l, { o: 1, y: 0, duration: 0.6, ease: 'power2.out', onUpdate: () => { fin.style.setProperty('--lo', l.o); fin.style.setProperty('--ly', l.y + 'px'); } });
+      $('sceneDesc').textContent = 'The car is complete. Contact details are below the headline.';
+    } });
+  } else {
+    gsap.to(G, { asm: 0, duration: reduce ? 0 : 1.2, ease: glideEase, overwrite: true });
+    gsap.to(farRim, { intensity: 0, duration: 0.3 }); fin.style.setProperty('--lo', 0); camTo(shot(CHAPTER_CAMS[PROJECTS - 1]), 1.0);
+  }
+}
+function setupScroll() {
+  const raceEl = $('race');
+  const setT = s => { story.target = s.progress * S.end; };
+  ScrollTrigger.create({ trigger: raceEl, start: 'top top', end: 'bottom bottom', onUpdate: setT, onRefresh: setT });
+  const secs = [...document.querySelectorAll('.proj')];
+  secs.forEach((sec, i) => {
+    ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) setChapter(i); } });
+    ScrollTrigger.create({ trigger: sec, start: 'bottom 62%', onEnter: () => reveal(i, true), onLeaveBack: () => reveal(i, false) });
+  });
+  ScrollTrigger.create({ trigger: '#finale', start: 'top 80%', onEnter: () => { phase = 'finale'; assemble(true); }, onLeaveBack: () => { phase = 'garage'; assemble(false); } });
+  ScrollTrigger.create({ trigger: '#projects', start: 'top bottom', onEnter: () => { phase = 'garage'; setChapter(0); }, onLeaveBack: () => { phase = 'race'; camTween.to = null; } });
+  ScrollTrigger.refresh();
+  // direct links: #contact opens the finished car immediately; #projects the settled first chapter
+  if (location.hash === '#contact') { goTo(document.body.scrollHeight, true); finishNow(); }
+  else if (location.hash === '#projects') { goTo($('projects'), true); }
+  story.T = story.target;
+}
+function finishNow() {
+  phase = 'finale'; assembled = true; for (let i = 0; i < PROJECTS; i++) revealed[i] = true;
+  G.v = [1, 1, 1, 1, 1]; G.asm = 1; fin.style.setProperty('--lo', 1); fin.style.setProperty('--ly', '0px'); fin.style.setProperty('--hy', '0px');
+  farRim.intensity = 45; camTween.to = null; setCam(shot(FIN_CAMS.hero));
+}
+// reduced motion: still compositions for the race
+const STILLS = [0, 3.4, 9.2, 15.9, S.end];
+(function loop() {
+  requestAnimationFrame(loop); if (!ready) return;
+  let tgt = story.target;
+  if (reduce) tgt = STILLS.reduce((a, b) => Math.abs(b - tgt) < Math.abs(a - tgt) ? b : a);
+  story.T = reduce ? tgt : lerp(story.T, tgt, 0.14); if (Math.abs(story.T - tgt) < 0.002) story.T = tgt;
+  const inRace = story.T < S.end - 0.001 && phase === 'race';
+  if (phase === 'race') film(story.T);
+  else { setMode('garage'); hero.position.set(GO.x, 0, GO.z); hero.rotation.set(0, 0, 0); spins.forEach(w => w.rotation.x = 0); poseParts(false); camTick();
+         document.body.style.setProperty('--lb', '0vh'); hud.style.setProperty('--hud', 0); plate.style.opacity = 0; }
+  SND.update(story.T, inRace, phase === 'race' ? (story.T >= S.park - 0.5 ? 0.55 : 0) : 0.55);
+  render();
+})();
+if (DEBUG) window.__dbg = { film: T => { story.target = story.T = T; }, story, G, goTo, finishNow, get phase() { return phase; } };
+
+// ---- load ----
+fetch(ASSETS.race).then(r => r.json()).then(j => { RD = j; raceOk = true; maybeReady(); }).catch(() => { statusEl.textContent = 'The race could not load; the projects work as usual.'; });
+const loader = new GLTFLoader();
+async function fetchGlb(url, label) {             // .glb, or a .json wrapper {format:'glb-base64', glb} for hosts that only serve text
+  const res = await fetch(url); if (!res.ok) throw new Error(res.status);
+  if (url.endsWith('.glb')) return res.arrayBuffer();
+  const total = +res.headers.get('Content-Length') || 0, reader = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; if (label) statusEl.textContent = total ? `${label}… ${Math.round(got / total * 100)}%` : `${label}… ${(got / 1048576).toFixed(1)} MB`; }
+  const bin = atob(JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer())).glb);
+  const buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return buf.buffer;
+}
+(async () => {
+  const font = Promise.race([document.fonts.load(FONT).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);   // banners are drawn with the display font
+  let buf; try { buf = await fetchGlb(ASSETS.model, 'Loading the car'); } catch (e) { failModel(); return; }
+  await font; loader.parse(buf, '', onModel, failModel);
+  try { loader.parse(await fetchGlb(ASSETS.env), '', onEnv, () => {}); } catch (e) { /* the race still runs on the plain circuit */ }
+})();
+function failModel() { statusEl.textContent = 'The 3D car could not load. The projects and contact links work as usual.'; $('race').style.height = '0px'; }
+}
+if (!renderer) $('race').style.height = '0px';
 }
 </script>
 </body>
